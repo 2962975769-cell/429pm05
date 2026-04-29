@@ -28,6 +28,11 @@ class Token(BaseModel):
     token_type: str = "bearer"
 
 
+class LoginRequest(BaseModel):
+    username: str
+    password: str
+
+
 class TokenData(BaseModel):
     user_id: Optional[int] = None
 
