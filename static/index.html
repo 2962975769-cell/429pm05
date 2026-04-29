@@ -7,25 +7,18 @@
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-        
+        * { margin: 0; padding: 0; box-sizing: border-box; }
         body {
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
             background-color: #f5f7fa;
             color: #333;
         }
-        
         header {
             background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
             color: white;
             padding: 1rem 2rem;
             box-shadow: 0 2px 10px rgba(0,0,0,0.1);
         }
-        
         .header-content {
             max-width: 1400px;
             margin: 0 auto;
@@ -33,23 +26,9 @@
             justify-content: space-between;
             align-items: center;
         }
-        
-        .logo {
-            display: flex;
-            align-items: center;
-            gap: 1rem;
-        }
-        
-        .logo h1 {
-            font-size: 1.5rem;
-            font-weight: 600;
-        }
-        
-        .user-actions {
-            display: flex;
-            gap: 1rem;
-        }
-        
+        .logo { display: flex; align-items: center; gap: 1rem; }
+        .logo h1 { font-size: 1.5rem; font-weight: 600; }
+        .user-actions { display: flex; gap: 1rem; }
         .btn {
             padding: 0.6rem 1.2rem;
             border: none;
@@ -58,26 +37,30 @@
             font-size: 0.9rem;
             transition: all 0.3s ease;
         }
-        
-        .btn-primary {
-            background-color: white;
-            color: #667eea;
-        }
-        
-        .btn-primary:hover {
-            background-color: #f0f0f0;
-        }
-        
+        .btn-primary { background-color: white; color: #667eea; }
+        .btn-primary:hover { background-color: #f0f0f0; }
         .btn-secondary {
             background-color: rgba(255,255,255,0.2);
             color: white;
             border: 1px solid rgba(255,255,255,0.3);
         }
-        
-        .btn-secondary:hover {
-            background-color: rgba(255,255,255,0.3);
+        .btn-secondary:hover { background-color: rgba(255,255,255,0.3); }
+        .btn-submit {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            width: 100%;
+            padding: 0.8rem;
+            border: none;
+            border-radius: 6px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
         }
-        
+        .btn-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+        }
+        .btn-submit:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
         .main-container {
             max-width: 1400px;
             margin: 2rem auto;
@@ -86,39 +69,27 @@
             grid-template-columns: 1fr 3fr;
             gap: 2rem;
         }
-        
         .sidebar {
             background: white;
             border-radius: 12px;
             padding: 1.5rem;
             box-shadow: 0 2px 10px rgba(0,0,0,0.05);
         }
-        
-        .sidebar h3 {
-            margin-bottom: 1rem;
-            color: #667eea;
-        }
-        
-        .filter-group {
-            margin-bottom: 1.5rem;
-        }
-        
+        .sidebar h3 { margin-bottom: 1rem; color: #667eea; }
+        .filter-group { margin-bottom: 1.5rem; }
         .filter-group label {
             display: block;
             margin-bottom: 0.5rem;
             font-weight: 500;
             color: #555;
         }
-        
-        .filter-group select,
-        .filter-group input {
+        .filter-group select, .filter-group input {
             width: 100%;
             padding: 0.6rem;
             border: 1px solid #ddd;
             border-radius: 6px;
             font-size: 0.9rem;
         }
-        
         .stat-card {
             background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
             color: white;
@@ -126,38 +97,17 @@
             border-radius: 8px;
             margin-bottom: 1rem;
         }
-        
-        .stat-card.blue {
-            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
-        }
-        
-        .stat-card.green {
-            background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
-        }
-        
-        .stat-card h4 {
-            font-size: 0.9rem;
-            opacity: 0.9;
-            margin-bottom: 0.3rem;
-        }
-        
-        .stat-card .number {
-            font-size: 1.8rem;
-            font-weight: 700;
-        }
-        
+        .stat-card.blue { background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); }
+        .stat-card.green { background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%); }
+        .stat-card h4 { font-size: 0.9rem; opacity: 0.9; margin-bottom: 0.3rem; }
+        .stat-card .number { font-size: 1.8rem; font-weight: 700; }
         .map-container {
             background: white;
             border-radius: 12px;
             overflow: hidden;
             box-shadow: 0 2px 10px rgba(0,0,0,0.05);
         }
-        
-        #map {
-            height: 500px;
-            width: 100%;
-        }
-        
+        #map { height: 500px; width: 100%; }
         .tabs {
             display: flex;
             gap: 0.5rem;
@@ -165,7 +115,6 @@
             background: #f8f9fa;
             border-bottom: 1px solid #eee;
         }
-        
         .tab {
             padding: 0.6rem 1.2rem;
             border: none;
@@ -175,21 +124,12 @@
             font-size: 0.9rem;
             transition: all 0.3s ease;
         }
-        
-        .tab.active {
-            background: #667eea;
-            color: white;
-        }
-        
+        .tab.active { background: #667eea; color: white; }
         .content-section {
             padding: 1.5rem;
             display: none;
         }
-        
-        .content-section.active {
-            display: block;
-        }
-        
+        .content-section.active { display: block; }
         .animal-card {
             display: grid;
             grid-template-columns: 100px 1fr;
@@ -199,7 +139,6 @@
             border-radius: 8px;
             margin-bottom: 1rem;
         }
-        
         .animal-photo {
             width: 100px;
             height: 100px;
@@ -211,24 +150,9 @@
             justify-content: center;
             font-size: 2rem;
         }
-        
-        .animal-photo img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-        }
-        
-        .animal-info h4 {
-            color: #667eea;
-            margin-bottom: 0.5rem;
-        }
-        
-        .animal-info p {
-            color: #666;
-            font-size: 0.9rem;
-            margin-bottom: 0.3rem;
-        }
-        
+        .animal-photo img { width: 100%; height: 100%; object-fit: cover; }
+        .animal-info h4 { color: #667eea; margin-bottom: 0.5rem; }
+        .animal-info p { color: #666; font-size: 0.9rem; margin-bottom: 0.3rem; }
         .status-badge {
             display: inline-block;
             padding: 0.25rem 0.6rem;
@@ -237,13 +161,11 @@
             font-weight: 500;
             margin-right: 0.5rem;
         }
-        
         .status-not_treated { background: #fff3cd; color: #856404; }
         .status-trapped { background: #cce5ff; color: #004085; }
         .status-neutered { background: #d4edda; color: #155724; }
         .status-released { background: #d1ecf1; color: #0c5460; }
         .status-deceased { background: #f8d7da; color: #721c24; }
-        
         .modal {
             display: none;
             position: fixed;
@@ -256,11 +178,7 @@
             align-items: center;
             justify-content: center;
         }
-        
-        .modal.active {
-            display: flex;
-        }
-        
+        .modal.active { display: flex; }
         .modal-content {
             background: white;
             border-radius: 12px;
@@ -270,18 +188,13 @@
             max-height: 90vh;
             overflow-y: auto;
         }
-        
         .modal-header {
             display: flex;
             justify-content: space-between;
             align-items: center;
             margin-bottom: 1.5rem;
         }
-        
-        .modal-header h3 {
-            color: #667eea;
-        }
-        
+        .modal-header h3 { color: #667eea; }
         .close-btn {
             background: none;
             border: none;
@@ -289,23 +202,17 @@
             cursor: pointer;
             color: #999;
         }
-        
-        .form-group {
-            margin-bottom: 1rem;
-        }
-        
+        .form-group { margin-bottom: 1rem; }
         .form-group label {
             display: block;
             margin-bottom: 0.5rem;
             font-weight: 500;
             color: #555;
         }
-        
         .form-group label .required {
             color: #e74c3c;
             margin-left: 2px;
         }
-        
         .form-group input,
         .form-group select,
         .form-group textarea {
@@ -316,79 +223,27 @@
             font-size: 0.9rem;
             transition: border-color 0.3s ease;
         }
-        
         .form-group input:focus,
         .form-group select:focus,
         .form-group textarea:focus {
             outline: none;
             border-color: #667eea;
         }
-        
+        .form-group input:invalid:not(:placeholder-shown),
         .form-group input.invalid,
         .form-group select.invalid,
         .form-group textarea.invalid {
             border-color: #e74c3c;
         }
-        
         .form-group .error-message {
             color: #e74c3c;
             font-size: 0.8rem;
             margin-top: 0.3rem;
             display: none;
         }
-        
-        .form-group .error-message.visible {
-            display: block;
-        }
-        
-        .form-group textarea {
-            resize: vertical;
-            min-height: 80px;
-        }
-        
-        .form-row {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 1rem;
-        }
-        
-        .btn-submit {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
-            width: 100%;
-            padding: 0.8rem;
-            border: none;
-            border-radius: 6px;
-            font-size: 1rem;
-            cursor: pointer;
-            transition: all 0.3s ease;
-        }
-        
-        .btn-submit:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
-        }
-        
-        .btn-submit:disabled {
-            opacity: 0.6;
-            cursor: not-allowed;
-            transform: none;
-        }
-        
-        .marker-popup {
-            max-width: 300px;
-        }
-        
-        .marker-popup h4 {
-            color: #667eea;
-            margin-bottom: 0.5rem;
-        }
-        
-        .marker-popup p {
-            margin: 0.3rem 0;
-            font-size: 0.9rem;
-        }
-        
+        .form-group .error-message.visible { display: block; }
+        .form-group textarea { resize: vertical; min-height: 80px; }
+        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
         .toast-container {
             position: fixed;
             top: 20px;
@@ -398,7 +253,6 @@
             flex-direction: column;
             gap: 10px;
         }
-        
         .toast {
             padding: 15px 20px;
             border-radius: 8px;
@@ -408,88 +262,100 @@
             animation: slideIn 0.3s ease;
             max-width: 350px;
         }
-        
-        .toast.success {
-            background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
-        }
-        
-        .toast.error {
-            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
-        }
-        
-        .toast.warning {
-            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
-            color: #8b4513;
-        }
-        
-        .toast.info {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-        }
-        
+        .toast.success { background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%); }
+        .toast.error { background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); }
+        .toast.warning { background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%); color: #8b4513; }
+        .toast.info { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); }
         @keyframes slideIn {
-            from {
-                transform: translateX(100%);
-                opacity: 0;
-            }
-            to {
-                transform: translateX(0);
-                opacity: 1;
-            }
+            from { transform: translateX(100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
         }
-        
-        .loading-overlay {
+        .skeleton {
+            background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+            background-size: 200% 100%;
+            animation: shimmer 1.5s infinite;
+            border-radius: 4px;
+        }
+        @keyframes shimmer {
+            0% { background-position: 200% 0; }
+            100% { background-position: -200% 0; }
+        }
+        .skeleton-card {
+            display: grid;
+            grid-template-columns: 100px 1fr;
+            gap: 1rem;
+            padding: 1rem;
+            background: #f8f9fa;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+        }
+        .skeleton-photo {
+            width: 100px;
+            height: 100px;
+            border-radius: 8px;
+        }
+        .skeleton-lines .line { height: 16px; margin-bottom: 8px; }
+        .skeleton-lines .line.short { width: 60%; }
+        .skeleton-lines .line.medium { width: 80%; }
+        .progress-overlay {
             position: fixed;
             top: 0;
             left: 0;
             width: 100%;
             height: 100%;
-            background: rgba(255,255,255,0.8);
+            background: rgba(255,255,255,0.9);
             display: none;
             justify-content: center;
             align-items: center;
+            flex-direction: column;
             z-index: 1500;
         }
-        
-        .loading-overlay.active {
-            display: flex;
+        .progress-overlay.active { display: flex; }
+        .progress-container {
+            width: 200px;
+            height: 8px;
+            background: #e0e0e0;
+            border-radius: 4px;
+            overflow: hidden;
+            margin-top: 1rem;
         }
-        
-        .spinner {
-            width: 50px;
-            height: 50px;
-            border: 4px solid #f3f3f3;
-            border-top: 4px solid #667eea;
-            border-radius: 50%;
-            animation: spin 1s linear infinite;
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            width: 0%;
+            transition: width 0.3s ease;
         }
-        
-        @keyframes spin {
-            0% { transform: rotate(0deg); }
-            100% { transform: rotate(360deg); }
+        .progress-text {
+            margin-top: 0.5rem;
+            color: #666;
+            font-size: 0.9rem;
         }
-        
+        .map-coordinate-hint {
+            position: absolute;
+            bottom: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(255,255,255,0.95);
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            color: #666;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            z-index: 1000;
+        }
+        .map-coordinate-hint.valid { background: rgba(67, 233, 123, 0.9); color: #155724; }
+        .map-coordinate-hint.invalid { background: rgba(245, 87, 108, 0.9); color: white; }
         @media (max-width: 1024px) {
-            .main-container {
-                grid-template-columns: 1fr;
-            }
-            
-            .header-content {
-                flex-direction: column;
-                gap: 1rem;
-            }
-            
-            .form-row {
-                grid-template-columns: 1fr;
-            }
+            .main-container { grid-template-columns: 1fr; }
+            .header-content { flex-direction: column; gap: 1rem; }
+            .form-row { grid-template-columns: 1fr; }
         }
     </style>
 </head>
 <body>
     <header>
         <div class="header-content">
-            <div class="logo">
-                <h1>🐾 流浪动物协同救助系统</h1>
-            </div>
+            <div class="logo"><h1>🐾 流浪动物协同救助系统</h1></div>
             <div class="user-actions" id="userActions">
                 <button class="btn btn-secondary" id="loginBtn">登录</button>
                 <button class="btn btn-secondary" id="registerBtn">注册</button>
@@ -501,36 +367,22 @@
     <div class="main-container">
         <div class="sidebar">
             <h3>📊 系统统计</h3>
-            <div class="stat-card">
-                <h4>已建档动物</h4>
-                <div class="number" id="totalAnimals">0</div>
-            </div>
-            <div class="stat-card blue">
-                <h4>已绝育动物</h4>
-                <div class="number" id="neuteredAnimals">0</div>
-            </div>
-            <div class="stat-card green">
-                <h4>本月投喂次数</h4>
-                <div class="number" id="feedingCount">0</div>
-            </div>
-            
+            <div class="stat-card"><h4>已建档动物</h4><div class="number" id="totalAnimals">0</div></div>
+            <div class="stat-card blue"><h4>已绝育动物</h4><div class="number" id="neuteredAnimals">0</div></div>
+            <div class="stat-card green"><h4>本月投喂次数</h4><div class="number" id="feedingCount">0</div></div>
             <h3 style="margin-top: 2rem;">🔍 筛选条件</h3>
             <div class="filter-group">
                 <label>动物类型</label>
                 <select id="filterType">
-                    <option value="">全部</option>
-                    <option value="cat">猫咪</option>
-                    <option value="dog">狗狗</option>
-                    <option value="other">其他</option>
+                    <option value="">全部</option><option value="cat">猫咪</option>
+                    <option value="dog">狗狗</option><option value="other">其他</option>
                 </select>
             </div>
             <div class="filter-group">
                 <label>TNR状态</label>
                 <select id="filterTNR">
-                    <option value="">全部</option>
-                    <option value="not_treated">未处理</option>
-                    <option value="trapped">已捕获</option>
-                    <option value="neutered">已绝育</option>
+                    <option value="">全部</option><option value="not_treated">未处理</option>
+                    <option value="trapped">已捕获</option><option value="neutered">已绝育</option>
                     <option value="released">已放归</option>
                 </select>
             </div>
@@ -548,21 +400,17 @@
                 <button class="tab" data-tab="tnr">📋 TNR追踪</button>
                 <button class="tab" data-tab="medical">🏥 医疗记录</button>
             </div>
-            
             <div id="tab-map" class="content-section active">
                 <div id="map"></div>
             </div>
-            
             <div id="tab-animals" class="content-section">
                 <h3>已建档动物列表</h3>
                 <div id="animalsList"></div>
             </div>
-            
             <div id="tab-tnr" class="content-section">
                 <h3>TNR状态追踪</h3>
                 <div id="tnrList"></div>
             </div>
-            
             <div id="tab-medical" class="content-section">
                 <h3>医疗记录</h3>
                 <div id="medicalList"></div>
@@ -570,7 +418,6 @@
         </div>
     </div>
     
-    <!-- 登录模态框 -->
     <div id="loginModal" class="modal">
         <div class="modal-content">
             <div class="modal-header">
@@ -580,20 +427,19 @@
             <form id="loginForm">
                 <div class="form-group">
                     <label>用户名<span class="required">*</span></label>
-                    <input type="text" id="loginUsername" name="username" required>
-                    <div class="error-message" id="loginUsernameError">请输入用户名</div>
+                    <input type="text" id="loginUsername" name="username" required minlength="2">
+                    <div class="error-message" id="loginUsernameError">用户名至少需要2个字符</div>
                 </div>
                 <div class="form-group">
                     <label>密码<span class="required">*</span></label>
-                    <input type="password" id="loginPassword" name="password" required>
-                    <div class="error-message" id="loginPasswordError">请输入密码</div>
+                    <input type="password" id="loginPassword" name="password" required minlength="6">
+                    <div class="error-message" id="loginPasswordError">密码至少需要6个字符</div>
                 </div>
                 <button type="submit" class="btn-submit" id="loginSubmitBtn">登录</button>
             </form>
         </div>
     </div>
     
-    <!-- 注册模态框 -->
     <div id="registerModal" class="modal">
         <div class="modal-content">
             <div class="modal-header">
@@ -603,27 +449,27 @@
             <form id="registerForm">
                 <div class="form-group">
                     <label>用户名<span class="required">*</span></label>
-                    <input type="text" id="regUsername" name="username" placeholder="至少2个字符">
+                    <input type="text" id="regUsername" name="username" required minlength="2" placeholder="至少2个字符">
                     <div class="error-message" id="regUsernameError">用户名至少需要2个字符</div>
                 </div>
                 <div class="form-group">
                     <label>邮箱<span class="required">*</span></label>
-                    <input type="email" id="regEmail" name="email" placeholder="请输入有效的邮箱地址">
+                    <input type="email" id="regEmail" name="email" required placeholder="请输入有效的邮箱地址">
                     <div class="error-message" id="regEmailError">请输入有效的邮箱地址</div>
                 </div>
                 <div class="form-group">
                     <label>手机号</label>
-                    <input type="tel" id="regPhone" name="phone" placeholder="可选">
+                    <input type="tel" id="regPhone" name="phone" pattern="^1[3-9]\d{9}$" placeholder="可选，11位手机号">
                     <div class="error-message" id="regPhoneError">请输入有效的手机号</div>
                 </div>
                 <div class="form-group">
                     <label>密码<span class="required">*</span></label>
-                    <input type="password" id="regPassword" name="password" placeholder="至少6个字符">
+                    <input type="password" id="regPassword" name="password" required minlength="6" placeholder="至少6个字符">
                     <div class="error-message" id="regPasswordError">密码至少需要6个字符</div>
                 </div>
                 <div class="form-group">
                     <label>确认密码<span class="required">*</span></label>
-                    <input type="password" id="regConfirmPassword" name="confirmPassword" placeholder="再次输入密码">
+                    <input type="password" id="regConfirmPassword" name="confirmPassword" required placeholder="再次输入密码">
                     <div class="error-message" id="regConfirmPasswordError">两次输入的密码不一致</div>
                 </div>
                 <button type="submit" class="btn-submit" id="registerSubmitBtn">注册</button>
@@ -631,7 +477,6 @@
         </div>
     </div>
     
-    <!-- 添加动物模态框 -->
     <div id="addAnimalModal" class="modal">
         <div class="modal-content">
             <div class="modal-header">
@@ -646,17 +491,15 @@
                 <div class="form-row">
                     <div class="form-group">
                         <label>动物类型<span class="required">*</span></label>
-                        <select id="animalType" name="animal_type">
-                            <option value="cat">猫咪</option>
-                            <option value="dog">狗狗</option>
+                        <select id="animalType" name="animal_type" required>
+                            <option value="cat">猫咪</option><option value="dog">狗狗</option>
                             <option value="other">其他</option>
                         </select>
                     </div>
                     <div class="form-group">
                         <label>性别</label>
                         <select id="animalGender" name="gender">
-                            <option value="unknown">未知</option>
-                            <option value="male">公</option>
+                            <option value="unknown">未知</option><option value="male">公</option>
                             <option value="female">母</option>
                         </select>
                     </div>
@@ -678,12 +521,12 @@
                 <div class="form-row">
                     <div class="form-group">
                         <label>纬度<span class="required">*</span></label>
-                        <input type="number" step="any" id="animalLat" name="latitude" placeholder="-90 到 90 之间">
+                        <input type="number" step="any" id="animalLat" name="latitude" required min="-90" max="90" placeholder="-90 到 90 之间">
                         <div class="error-message" id="animalLatError">请输入有效的纬度值 (-90 到 90)</div>
                     </div>
                     <div class="form-group">
                         <label>经度<span class="required">*</span></label>
-                        <input type="number" step="any" id="animalLng" name="longitude" placeholder="-180 到 180 之间">
+                        <input type="number" step="any" id="animalLng" name="longitude" required min="-180" max="180" placeholder="-180 到 180 之间">
                         <div class="error-message" id="animalLngError">请输入有效的经度值 (-180 到 180)</div>
                     </div>
                 </div>
@@ -691,29 +534,26 @@
                     <div class="form-group">
                         <label>是否已绝育</label>
                         <select id="animalNeutered" name="is_neutered">
-                            <option value="false">否</option>
-                            <option value="true">是</option>
+                            <option value="false">否</option><option value="true">是</option>
                         </select>
                     </div>
                     <div class="form-group">
                         <label>是否已打疫苗</label>
                         <select id="animalVaccinated" name="is_vaccinated">
-                            <option value="false">否</option>
-                            <option value="true">是</option>
+                            <option value="false">否</option><option value="true">是</option>
                         </select>
                     </div>
                 </div>
                 <div class="form-group">
                     <label>上传照片</label>
                     <input type="file" id="animalPhoto" name="photo" accept="image/*">
-                    <div class="error-message" id="animalPhotoError">请上传有效的图片文件</div>
+                    <div class="error-message" id="animalPhotoError">请上传有效的图片文件（jpg/png/gif/webp，不超过10MB）</div>
                 </div>
                 <button type="submit" class="btn-submit" id="animalSubmitBtn">创建档案</button>
             </form>
         </div>
     </div>
     
-    <!-- 投喂打卡模态框 -->
     <div id="feedingModal" class="modal">
         <div class="modal-content">
             <div class="modal-header">
@@ -723,7 +563,7 @@
             <form id="feedingForm">
                 <div class="form-group">
                     <label>选择动物<span class="required">*</span></label>
-                    <select id="feedingAnimal" name="animal_id">
+                    <select id="feedingAnimal" name="animal_id" required>
                         <option value="">请选择动物</option>
                     </select>
                     <div class="error-message" id="feedingAnimalError">请选择动物</div>
@@ -731,12 +571,12 @@
                 <div class="form-row">
                     <div class="form-group">
                         <label>纬度<span class="required">*</span></label>
-                        <input type="number" step="any" id="feedingLat" name="latitude" placeholder="-90 到 90 之间">
+                        <input type="number" step="any" id="feedingLat" name="latitude" required min="-90" max="90" placeholder="-90 到 90 之间">
                         <div class="error-message" id="feedingLatError">请输入有效的纬度值 (-90 到 90)</div>
                     </div>
                     <div class="form-group">
                         <label>经度<span class="required">*</span></label>
-                        <input type="number" step="any" id="feedingLng" name="longitude" placeholder="-180 到 180 之间">
+                        <input type="number" step="any" id="feedingLng" name="longitude" required min="-180" max="180" placeholder="-180 到 180 之间">
                         <div class="error-message" id="feedingLngError">请输入有效的经度值 (-180 到 180)</div>
                     </div>
                 </div>
@@ -759,7 +599,6 @@
         </div>
     </div>
     
-    <!-- TNR记录模态框 -->
     <div id="tnrModal" class="modal">
         <div class="modal-content">
             <div class="modal-header">
@@ -769,30 +608,28 @@
             <form id="tnrForm">
                 <div class="form-group">
                     <label>选择动物<span class="required">*</span></label>
-                    <select id="tnrAnimal" name="animal_id">
+                    <select id="tnrAnimal" name="animal_id" required>
                         <option value="">请选择动物</option>
                     </select>
                     <div class="error-message" id="tnrAnimalError">请选择动物</div>
                 </div>
                 <div class="form-group">
                     <label>TNR状态<span class="required">*</span></label>
-                    <select id="tnrStatus" name="status">
-                        <option value="not_treated">未处理</option>
-                        <option value="trapped">已捕获</option>
-                        <option value="neutered">已绝育</option>
-                        <option value="released">已放归</option>
+                    <select id="tnrStatus" name="status" required>
+                        <option value="not_treated">未处理</option><option value="trapped">已捕获</option>
+                        <option value="neutered">已绝育</option><option value="released">已放归</option>
                         <option value="deceased">已死亡</option>
                     </select>
                 </div>
                 <div class="form-row">
                     <div class="form-group">
                         <label>纬度<span class="required">*</span></label>
-                        <input type="number" step="any" id="tnrLat" name="latitude" placeholder="-90 到 90 之间">
+                        <input type="number" step="any" id="tnrLat" name="latitude" required min="-90" max="90" placeholder="-90 到 90 之间">
                         <div class="error-message" id="tnrLatError">请输入有效的纬度值 (-90 到 90)</div>
                     </div>
                     <div class="form-group">
                         <label>经度<span class="required">*</span></label>
-                        <input type="number" step="any" id="tnrLng" name="longitude" placeholder="-180 到 180 之间">
+                        <input type="number" step="any" id="tnrLng" name="longitude" required min="-180" max="180" placeholder="-180 到 180 之间">
                         <div class="error-message" id="tnrLngError">请输入有效的经度值 (-180 到 180)</div>
                     </div>
                 </div>
@@ -805,17 +642,94 @@
         </div>
     </div>
     
-    <!-- Toast 容器 -->
     <div class="toast-container" id="toastContainer"></div>
     
-    <!-- Loading 遮罩 -->
-    <div class="loading-overlay" id="loadingOverlay">
+    <div class="progress-overlay" id="progressOverlay">
         <div class="spinner"></div>
+        <div class="progress-container">
+            <div class="progress-bar" id="progressBar"></div>
+        </div>
+        <div class="progress-text" id="progressText">加载中...</div>
     </div>
     
     <script>
     // ============================================
-    // 配置模块
+    // 1. 事件总线 - 发布/订阅模式
+    // ============================================
+    const EventBus = {
+        events: {},
+        
+        on(event, callback) {
+            if (!this.events[event]) {
+                this.events[event] = [];
+            }
+            this.events[event].push(callback);
+        },
+        
+        off(event, callback) {
+            if (!this.events[event]) return;
+            this.events[event] = this.events[event].filter(cb => cb !== callback);
+        },
+        
+        emit(event, ...args) {
+            if (!this.events[event]) return;
+            this.events[event].forEach(callback => {
+                try {
+                    callback(...args);
+                } catch (e) {
+                    console.error(`EventBus error for event ${event}:`, e);
+                }
+            });
+        }
+    };
+    
+    // ============================================
+    // 2. 状态管理 - 简单的状态存储
+    // ============================================
+    const StateStore = {
+        state: {
+            isAuthenticated: false,
+            user: null,
+            animals: [],
+            tnrRecords: [],
+            medicalRecords: [],
+            currentLocation: null,
+            selectedAnimalId: null,
+            currentTNRStatus: null,
+            isLoading: false
+        },
+        
+        listeners: [],
+        
+        getState() {
+            return { ...this.state };
+        },
+        
+        setState(newState) {
+            this.state = { ...this.state, ...newState };
+            this.notify();
+        },
+        
+        subscribe(listener) {
+            this.listeners.push(listener);
+            return () => {
+                this.listeners = this.listeners.filter(l => l !== listener);
+            };
+        },
+        
+        notify() {
+            this.listeners.forEach(listener => {
+                try {
+                    listener(this.getState());
+                } catch (e) {
+                    console.error('StateStore listener error:', e);
+                }
+            });
+        }
+    };
+    
+    // ============================================
+    // 3. 配置模块
     // ============================================
     const Config = {
         API_BASE: 'http://localhost:8000',
@@ -823,40 +737,242 @@
         DEFAULT_MAP_ZOOM: 12,
         TOKEN_KEY: 'animal_rescue_token',
         MAX_FILE_SIZE: 10 * 1024 * 1024,
-        ALLOWED_IMAGE_TYPES: ['image/jpeg', 'image/png', 'image/gif', 'image/webp']
+        ALLOWED_IMAGE_TYPES: ['image/jpeg', 'image/png', 'image/gif', 'image/webp'],
+        REQUEST_TIMEOUT: 30000,
+        
+        CITY_BOUNDS: {
+            minLat: 39.4,
+            maxLat: 40.2,
+            minLng: 115.8,
+            maxLng: 117.0
+        },
+        
+        MAP_CLICK_DEBOUNCE: 300,
+        TNR_STATUS_ORDER: ['not_treated', 'trapped', 'neutered', 'released', 'deceased']
     };
     
     // ============================================
-    // 工具模块
+    // 4. View模块 - DOM操作封装
+    // ============================================
+    const View = {
+        elements: {},
+        
+        init() {
+            this.cacheElements();
+        },
+        
+        cacheElements() {
+            const elementIds = [
+                'map', 'toastContainer', 'progressOverlay', 'progressBar', 'progressText',
+                'totalAnimals', 'neuteredAnimals', 'feedingCount',
+                'filterType', 'filterTNR', 'searchKeyword', 'applyFilterBtn',
+                'animalsList', 'tnrList', 'medicalList',
+                'loginBtn', 'registerBtn', 'addAnimalBtn', 'userActions',
+                'loginModal', 'registerModal', 'addAnimalModal', 'feedingModal', 'tnrModal',
+                'loginForm', 'registerForm', 'addAnimalForm', 'feedingForm', 'tnrForm',
+                'loginSubmitBtn', 'registerSubmitBtn', 'animalSubmitBtn', 'feedingSubmitBtn', 'tnrSubmitBtn',
+                'loginUsername', 'loginPassword',
+                'regUsername', 'regEmail', 'regPhone', 'regPassword', 'regConfirmPassword',
+                'animalName', 'animalType', 'animalGender', 'animalAge', 'animalColor',
+                'animalDescription', 'animalLat', 'animalLng',
+                'animalNeutered', 'animalVaccinated', 'animalPhoto',
+                'feedingAnimal', 'feedingType', 'feedingAmount', 'feedingNotes',
+                'feedingLat', 'feedingLng',
+                'tnrAnimal', 'tnrStatus', 'tnrNotes',
+                'tnrLat', 'tnrLng'
+            ];
+            
+            elementIds.forEach(id => {
+                const el = document.getElementById(id);
+                if (el) {
+                    this.elements[id] = el;
+                }
+            });
+        },
+        
+        get(id) {
+            return this.elements[id];
+        },
+        
+        setValue(id, value) {
+            const el = this.get(id);
+            if (el) {
+                if (el.tagName === 'SELECT' || el.tagName === 'INPUT' || el.tagName === 'TEXTAREA') {
+                    el.value = value;
+                } else {
+                    el.textContent = value;
+                }
+            }
+        },
+        
+        getValue(id) {
+            const el = this.get(id);
+            return el ? el.value : null;
+        },
+        
+        setInnerHTML(id, html) {
+            const el = this.get(id);
+            if (el) {
+                el.innerHTML = html;
+            }
+        },
+        
+        addClass(id, className) {
+            const el = this.get(id);
+            if (el) {
+                el.classList.add(className);
+            }
+        },
+        
+        removeClass(id, className) {
+            const el = this.get(id);
+            if (el) {
+                el.classList.remove(className);
+            }
+        },
+        
+        toggleClass(id, className) {
+            const el = this.get(id);
+            if (el) {
+                el.classList.toggle(className);
+            }
+        },
+        
+        setDisabled(id, disabled) {
+            const el = this.get(id);
+            if (el) {
+                el.disabled = disabled;
+            }
+        },
+        
+        setError(fieldId, message) {
+            const input = this.get(fieldId);
+            const errorEl = this.get(fieldId + 'Error');
+            
+            if (input) {
+                input.classList.add('invalid');
+                input.setCustomValidity(message || '');
+            }
+            if (errorEl) {
+                errorEl.textContent = message || '';
+                errorEl.classList.add('visible');
+            }
+        },
+        
+        clearError(fieldId) {
+            const input = this.get(fieldId);
+            const errorEl = this.get(fieldId + 'Error');
+            
+            if (input) {
+                input.classList.remove('invalid');
+                input.setCustomValidity('');
+            }
+            if (errorEl) {
+                errorEl.classList.remove('visible');
+            }
+        },
+        
+        clearAllErrors(formId) {
+            const form = this.get(formId);
+            if (!form) return;
+            
+            const inputs = form.querySelectorAll('input, select, textarea');
+            inputs.forEach(input => {
+                this.clearError(input.id);
+            });
+        },
+        
+        showProgress(progress = 0, text = '加载中...') {
+            this.addClass('progressOverlay', 'active');
+            const progressBar = this.get('progressBar');
+            const progressText = this.get('progressText');
+            
+            if (progressBar) {
+                progressBar.style.width = `${Math.min(100, Math.max(0, progress))}%`;
+            }
+            if (progressText) {
+                progressText.textContent = text;
+            }
+        },
+        
+        hideProgress() {
+            this.removeClass('progressOverlay', 'active');
+        },
+        
+        renderSkeletonList(containerId, count = 3) {
+            const skeletonHTML = Array(count).fill(null).map(() => `
+                <div class="skeleton-card">
+                    <div class="skeleton skeleton-photo"></div>
+                    <div class="skeleton-lines">
+                        <div class="skeleton line short"></div>
+                        <div class="skeleton line medium"></div>
+                        <div class="skeleton line short"></div>
+                    </div>
+                </div>
+            `).join('');
+            
+            this.setInnerHTML(containerId, skeletonHTML);
+        },
+        
+        updateUserActions(isAuthenticated) {
+            const loginBtn = this.get('loginBtn');
+            const registerBtn = this.get('registerBtn');
+            const addAnimalBtn = this.get('addAnimalBtn');
+            
+            if (isAuthenticated) {
+                if (loginBtn) loginBtn.style.display = 'none';
+                if (registerBtn) registerBtn.style.display = 'none';
+                if (addAnimalBtn) addAnimalBtn.style.display = 'inline-block';
+            } else {
+                if (loginBtn) loginBtn.style.display = 'inline-block';
+                if (registerBtn) registerBtn.style.display = 'inline-block';
+                if (addAnimalBtn) addAnimalBtn.style.display = 'none';
+            }
+        }
+    };
+    
+    // ============================================
+    // 5. 工具模块 - 增强版
     // ============================================
     const Utils = {
-        isLatitude: function(value) {
+        isLatitude(value) {
             const num = parseFloat(value);
             return !isNaN(num) && num >= -90 && num <= 90;
         },
         
-        isLongitude: function(value) {
+        isLongitude(value) {
             const num = parseFloat(value);
             return !isNaN(num) && num >= -180 && num <= 180;
         },
         
-        isEmail: function(value) {
+        isWithinCityBounds(lat, lng) {
+            const bounds = Config.CITY_BOUNDS;
+            const latitude = parseFloat(lat);
+            const longitude = parseFloat(lng);
+            
+            if (isNaN(latitude) || isNaN(longitude)) return false;
+            
+            return latitude >= bounds.minLat && latitude <= bounds.maxLat &&
+                   longitude >= bounds.minLng && longitude <= bounds.maxLng;
+        },
+        
+        isEmail(value) {
             const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
             return emailRegex.test(value);
         },
         
-        isPhone: function(value) {
+        isPhone(value) {
             if (!value) return true;
             const phoneRegex = /^1[3-9]\d{9}$/;
             return phoneRegex.test(value);
         },
         
-        formatDate: function(dateString) {
+        formatDate(dateString) {
             if (!dateString) return '未知';
             return new Date(dateString).toLocaleString('zh-CN');
         },
         
-        getTNRStatusText: function(status) {
+        getTNRStatusText(status) {
             const statusMap = {
                 'not_treated': '未处理',
                 'trapped': '已捕获',
@@ -867,7 +983,7 @@
             return statusMap[status] || status;
         },
         
-        getAnimalTypeEmoji: function(type) {
+        getAnimalTypeEmoji(type) {
             const emojiMap = {
                 'cat': '🐱',
                 'dog': '🐕',
@@ -876,7 +992,7 @@
             return emojiMap[type] || '🐾';
         },
         
-        debounce: function(func, wait) {
+        debounce(func, wait) {
             let timeout;
             return function executedFunction(...args) {
                 const later = () => {
@@ -886,20 +1002,52 @@
                 clearTimeout(timeout);
                 timeout = setTimeout(later, wait);
             };
+        },
+        
+        deepClone(obj) {
+            return JSON.parse(JSON.stringify(obj));
+        },
+        
+        generateId() {
+            return Date.now().toString(36) + Math.random().toString(36).substr(2);
+        },
+        
+        isValidImage(file) {
+            if (!file) return true;
+            if (!Config.ALLOWED_IMAGE_TYPES.includes(file.type)) {
+                return false;
+            }
+            if (file.size > Config.MAX_FILE_SIZE) {
+                return false;
+            }
+            return true;
+        },
+        
+        getImageFileError(file) {
+            if (!file) return null;
+            if (!Config.ALLOWED_IMAGE_TYPES.includes(file.type)) {
+                return '不支持的图片格式，请上传 jpg/png/gif/webp 格式';
+            }
+            if (file.size > Config.MAX_FILE_SIZE) {
+                return '图片大小不能超过 10MB';
+            }
+            return null;
         }
     };
     
     // ============================================
-    // Toast 通知模块
+    // 6. Toast 通知模块
     // ============================================
     const Toast = {
         container: null,
         
-        init: function() {
-            this.container = document.getElementById('toastContainer');
+        init() {
+            this.container = View.get('toastContainer');
         },
         
-        show: function(message, type = 'info', duration = 3000) {
+        show(message, type = 'info', duration = 3000) {
+            if (!this.container) return;
+            
             const toast = document.createElement('div');
             toast.className = `toast ${type}`;
             toast.textContent = message;
@@ -909,241 +1057,57 @@
             setTimeout(() => {
                 toast.style.animation = 'slideIn 0.3s ease reverse';
                 setTimeout(() => {
-                    this.container.removeChild(toast);
+                    if (this.container.contains(toast)) {
+                        this.container.removeChild(toast);
+                    }
                 }, 300);
             }, duration);
+            
+            EventBus.emit('toast:shown', { message, type });
         },
         
-        success: function(message) {
+        success(message) {
             this.show(message, 'success');
         },
         
-        error: function(message) {
+        error(message) {
             this.show(message, 'error');
         },
         
-        warning: function(message) {
+        warning(message) {
             this.show(message, 'warning');
         },
         
-        info: function(message) {
+        info(message) {
             this.show(message, 'info');
         }
     };
     
     // ============================================
-    // Loading 遮罩模块
-    // ============================================
-    const Loading = {
-        overlay: null,
-        
-        init: function() {
-            this.overlay = document.getElementById('loadingOverlay');
-        },
-        
-        show: function() {
-            this.overlay.classList.add('active');
-        },
-        
-        hide: function() {
-            this.overlay.classList.remove('active');
-        }
-    };
-    
-    // ============================================
-    // 表单验证模块
-    // ============================================
-    const FormValidator = {
-        errors: {},
-        
-        reset: function(formElement) {
-            this.errors = {};
-            const inputs = formElement.querySelectorAll('input, select, textarea');
-            inputs.forEach(input => {
-                input.classList.remove('invalid');
-            });
-            const errorMessages = formElement.querySelectorAll('.error-message');
-            errorMessages.forEach(msg => {
-                msg.classList.remove('visible');
-            });
-        },
-        
-        setError: function(fieldId, message) {
-            this.errors[fieldId] = message;
-            const input = document.getElementById(fieldId);
-            const errorElement = document.getElementById(fieldId + 'Error');
-            
-            if (input) {
-                input.classList.add('invalid');
-            }
-            if (errorElement) {
-                if (message) {
-                    errorElement.textContent = message;
-                    errorElement.classList.add('visible');
-                } else {
-                    errorElement.classList.remove('visible');
-                }
-            }
-        },
-        
-        clearError: function(fieldId) {
-            delete this.errors[fieldId];
-            const input = document.getElementById(fieldId);
-            const errorElement = document.getElementById(fieldId + 'Error');
-            
-            if (input) {
-                input.classList.remove('invalid');
-            }
-            if (errorElement) {
-                errorElement.classList.remove('visible');
-            }
-        },
-        
-        isValid: function() {
-            return Object.keys(this.errors).length === 0;
-        },
-        
-        validateLogin: function(formElement) {
-            this.reset(formElement);
-            
-            const username = document.getElementById('loginUsername').value.trim();
-            const password = document.getElementById('loginPassword').value;
-            
-            if (!username) {
-                this.setError('loginUsername', '请输入用户名');
-            }
-            
-            if (!password) {
-                this.setError('loginPassword', '请输入密码');
-            }
-            
-            return this.isValid();
-        },
-        
-        validateRegister: function(formElement) {
-            this.reset(formElement);
-            
-            const username = document.getElementById('regUsername').value.trim();
-            const email = document.getElementById('regEmail').value.trim();
-            const phone = document.getElementById('regPhone').value.trim();
-            const password = document.getElementById('regPassword').value;
-            const confirmPassword = document.getElementById('regConfirmPassword').value;
-            
-            if (!username || username.length < 2) {
-                this.setError('regUsername', '用户名至少需要2个字符');
-            }
-            
-            if (!email || !Utils.isEmail(email)) {
-                this.setError('regEmail', '请输入有效的邮箱地址');
-            }
-            
-            if (phone && !Utils.isPhone(phone)) {
-                this.setError('regPhone', '请输入有效的手机号');
-            }
-            
-            if (!password || password.length < 6) {
-                this.setError('regPassword', '密码至少需要6个字符');
-            }
-            
-            if (password !== confirmPassword) {
-                this.setError('regConfirmPassword', '两次输入的密码不一致');
-            }
-            
-            return this.isValid();
-        },
-        
-        validateAddAnimal: function(formElement) {
-            this.reset(formElement);
-            
-            const latitude = document.getElementById('animalLat').value;
-            const longitude = document.getElementById('animalLng').value;
-            const photo = document.getElementById('animalPhoto').files[0];
-            
-            if (!latitude || !Utils.isLatitude(latitude)) {
-                this.setError('animalLat', '请输入有效的纬度值 (-90 到 90)');
-            }
-            
-            if (!longitude || !Utils.isLongitude(longitude)) {
-                this.setError('animalLng', '请输入有效的经度值 (-180 到 180)');
-            }
-            
-            if (photo) {
-                if (!Config.ALLOWED_IMAGE_TYPES.includes(photo.type)) {
-                    this.setError('animalPhoto', '请上传有效的图片文件');
-                } else if (photo.size > Config.MAX_FILE_SIZE) {
-                    this.setError('animalPhoto', '图片大小不能超过10MB');
-                }
-            }
-            
-            return this.isValid();
-        },
-        
-        validateFeeding: function(formElement) {
-            this.reset(formElement);
-            
-            const animalId = document.getElementById('feedingAnimal').value;
-            const latitude = document.getElementById('feedingLat').value;
-            const longitude = document.getElementById('feedingLng').value;
-            
-            if (!animalId) {
-                this.setError('feedingAnimal', '请选择动物');
-            }
-            
-            if (!latitude || !Utils.isLatitude(latitude)) {
-                this.setError('feedingLat', '请输入有效的纬度值 (-90 到 90)');
-            }
-            
-            if (!longitude || !Utils.isLongitude(longitude)) {
-                this.setError('feedingLng', '请输入有效的经度值 (-180 到 180)');
-            }
-            
-            return this.isValid();
-        },
-        
-        validateTNR: function(formElement) {
-            this.reset(formElement);
-            
-            const animalId = document.getElementById('tnrAnimal').value;
-            const latitude = document.getElementById('tnrLat').value;
-            const longitude = document.getElementById('tnrLng').value;
-            
-            if (!animalId) {
-                this.setError('tnrAnimal', '请选择动物');
-            }
-            
-            if (!latitude || !Utils.isLatitude(latitude)) {
-                this.setError('tnrLat', '请输入有效的纬度值 (-90 到 90)');
-            }
-            
-            if (!longitude || !Utils.isLongitude(longitude)) {
-                this.setError('tnrLng', '请输入有效的经度值 (-180 到 180)');
-            }
-            
-            return this.isValid();
-        }
-    };
-    
-    // ============================================
-    // API 模块
+    // 7. API 模块 - 增强版（支持AbortController和超时）
     // ============================================
     const API = {
-        getToken: function() {
+        abortControllers: new Map(),
+        
+        getToken() {
             return localStorage.getItem(Config.TOKEN_KEY);
         },
         
-        setToken: function(token) {
+        setToken(token) {
             localStorage.setItem(Config.TOKEN_KEY, token);
+            StateStore.setState({ isAuthenticated: true });
         },
         
-        clearToken: function() {
+        clearToken() {
             localStorage.removeItem(Config.TOKEN_KEY);
+            StateStore.setState({ isAuthenticated: false, user: null });
         },
         
-        isAuthenticated: function() {
+        isAuthenticated() {
             return !!this.getToken();
         },
         
-        getHeaders: function(isFormData = false) {
+        getHeaders(isFormData = false) {
             const headers = {};
             const token = this.getToken();
             
@@ -1158,10 +1122,20 @@
             return headers;
         },
         
-        handleResponse: async function(response) {
+        createAbortController(requestId) {
+            if (this.abortControllers.has(requestId)) {
+                this.abortControllers.get(requestId).abort();
+            }
+            const controller = new AbortController();
+            this.abortControllers.set(requestId, controller);
+            return controller;
+        },
+        
+        async handleResponse(response) {
             if (response.status === 401) {
                 this.clearToken();
                 Toast.error('登录已过期，请重新登录');
+                EventBus.emit('auth:unauthorized');
                 throw new Error('未授权');
             }
             
@@ -1173,20 +1147,46 @@
             return response.json();
         },
         
-        request: async function(url, options = {}) {
+        async request(url, options = {}, requestId = null) {
             const fullUrl = `${Config.API_BASE}${url}`;
             const isFormData = options.body instanceof FormData;
+            
+            let signal;
+            if (requestId) {
+                const controller = this.createAbortController(requestId);
+                signal = controller.signal;
+            }
             
             const config = {
                 ...options,
                 headers: this.getHeaders(isFormData),
-                credentials: 'omit'
+                credentials: 'omit',
+                signal,
+                ...(options.timeout ? {} : {})
             };
             
+            const timeoutPromise = new Promise((_, reject) => {
+                setTimeout(() => {
+                    if (requestId) {
+                        this.abortControllers.get(requestId)?.abort();
+                    }
+                    reject(new Error('请求超时，请稍后重试'));
+                }, Config.REQUEST_TIMEOUT);
+            });
+            
             try {
-                const response = await fetch(fullUrl, config);
+                const fetchPromise = fetch(fullUrl, config);
+                const response = await Promise.race([fetchPromise, timeoutPromise]);
+                
+                if (requestId) {
+                    this.abortControllers.delete(requestId);
+                }
+                
                 return await this.handleResponse(response);
             } catch (error) {
+                if (error.name === 'AbortError') {
+                    throw new Error('请求已取消');
+                }
                 if (error.message === 'Failed to fetch') {
                     throw new Error('无法连接到服务器，请检查网络连接');
                 }
@@ -1194,120 +1194,369 @@
             }
         },
         
-        get: function(url) {
-            return this.request(url, { method: 'GET' });
+        cancelRequest(requestId) {
+            if (this.abortControllers.has(requestId)) {
+                this.abortControllers.get(requestId).abort();
+                this.abortControllers.delete(requestId);
+            }
         },
         
-        post: function(url, data, isFormData = false) {
+        cancelAllRequests() {
+            this.abortControllers.forEach(controller => controller.abort());
+            this.abortControllers.clear();
+        },
+        
+        async get(url, requestId = null) {
+            return this.request(url, { method: 'GET' }, requestId);
+        },
+        
+        async post(url, data, isFormData = false, requestId = null) {
             const options = {
                 method: 'POST',
                 body: isFormData ? data : JSON.stringify(data)
             };
-            return this.request(url, options);
+            return this.request(url, options, requestId);
         },
         
-        put: function(url, data, isFormData = false) {
+        async put(url, data, isFormData = false, requestId = null) {
             const options = {
                 method: 'PUT',
                 body: isFormData ? data : JSON.stringify(data)
             };
-            return this.request(url, options);
+            return this.request(url, options, requestId);
         },
         
-        delete: function(url) {
-            return this.request(url, { method: 'DELETE' });
+        async delete(url, requestId = null) {
+            return this.request(url, { method: 'DELETE' }, requestId);
         },
         
-        login: async function(username, password) {
+        async login(username, password) {
             const data = { username, password };
-            const result = await this.post('/auth/login', data);
+            const result = await this.post('/auth/login', data, false, 'auth:login');
             this.setToken(result.access_token);
             return result;
         },
         
-        register: async function(userData) {
-            return await this.post('/auth/register', userData);
+        async register(userData) {
+            return await this.post('/auth/register', userData, false, 'auth:register');
         },
         
-        getAnimals: async function(params = {}) {
+        async getAnimals(params = {}) {
             const queryString = new URLSearchParams(params).toString();
             const url = queryString ? `/animals/?${queryString}` : '/animals/';
-            return await this.get(url);
+            return await this.get(url, 'animals:list');
         },
         
-        getAnimalsForMap: async function(params = {}) {
+        async getAnimalsForMap(params = {}) {
             const queryString = new URLSearchParams(params).toString();
             const url = queryString ? `/animals/map?${queryString}` : '/animals/map';
-            return await this.get(url);
+            return await this.get(url, 'animals:map');
         },
         
-        createAnimal: async function(formData) {
+        async createAnimal(formData) {
             if (!this.isAuthenticated()) {
                 throw new Error('请先登录');
             }
-            return await this.post('/animals/', formData, true);
+            return await this.post('/animals/', formData, true, 'animals:create');
         },
         
-        createFeedingRecord: async function(data) {
+        async createFeedingRecord(data) {
             if (!this.isAuthenticated()) {
                 throw new Error('请先登录');
             }
-            return await this.post('/feeding/', data);
+            return await this.post('/feeding/', data, false, 'feeding:create');
         },
         
-        createTNRRecord: async function(formData) {
+        async createTNRRecord(formData) {
             if (!this.isAuthenticated()) {
                 throw new Error('请先登录');
             }
-            return await this.post('/tnr/', formData, true);
+            return await this.post('/tnr/', formData, true, 'tnr:create');
         },
         
-        getTNRStats: async function() {
-            return await this.get('/tnr/stats');
+        async getTNRStats() {
+            return await this.get('/tnr/stats', 'tnr:stats');
         },
         
-        getTNRRecords: async function(params = {}) {
+        async getTNRRecords(params = {}) {
             const queryString = new URLSearchParams(params).toString();
             const url = queryString ? `/tnr/?${queryString}` : '/tnr/';
-            return await this.get(url);
+            return await this.get(url, 'tnr:list');
         },
         
-        getMedicalRecords: async function(params = {}) {
+        async getMedicalRecords(params = {}) {
             const queryString = new URLSearchParams(params).toString();
             const url = queryString ? `/medical/?${queryString}` : '/medical/';
-            return await this.get(url);
+            return await this.get(url, 'medical:list');
         }
     };
     
     // ============================================
-    // 地图模块
+    // 8. 表单验证模块 - 增强版
+    // ============================================
+    const FormValidator = {
+        validationRules: {
+            loginUsername: {
+                validate: (value) => value.trim().length >= 2,
+                message: '用户名至少需要2个字符'
+            },
+            loginPassword: {
+                validate: (value) => value.length >= 6,
+                message: '密码至少需要6个字符'
+            },
+            regUsername: {
+                validate: (value) => value.trim().length >= 2,
+                message: '用户名至少需要2个字符'
+            },
+            regEmail: {
+                validate: (value) => Utils.isEmail(value),
+                message: '请输入有效的邮箱地址'
+            },
+            regPhone: {
+                validate: (value) => !value || Utils.isPhone(value),
+                message: '请输入有效的手机号'
+            },
+            regPassword: {
+                validate: (value) => value.length >= 6,
+                message: '密码至少需要6个字符'
+            },
+            regConfirmPassword: {
+                validate: (value) => {
+                    const password = View.getValue('regPassword');
+                    return value === password;
+                },
+                message: '两次输入的密码不一致'
+            },
+            animalLat: {
+                validate: (value) => Utils.isLatitude(value),
+                message: '请输入有效的纬度值 (-90 到 90)'
+            },
+            animalLng: {
+                validate: (value) => Utils.isLongitude(value),
+                message: '请输入有效的经度值 (-180 到 180)'
+            },
+            feedingAnimal: {
+                validate: (value) => value !== '',
+                message: '请选择动物'
+            },
+            feedingLat: {
+                validate: (value) => Utils.isLatitude(value),
+                message: '请输入有效的纬度值 (-90 到 90)'
+            },
+            feedingLng: {
+                validate: (value) => Utils.isLongitude(value),
+                message: '请输入有效的经度值 (-180 到 180)'
+            },
+            tnrAnimal: {
+                validate: (value) => value !== '',
+                message: '请选择动物'
+            },
+            tnrLat: {
+                validate: (value) => Utils.isLatitude(value),
+                message: '请输入有效的纬度值 (-90 到 90)'
+            },
+            tnrLng: {
+                validate: (value) => Utils.isLongitude(value),
+                message: '请输入有效的经度值 (-180 到 180)'
+            }
+        },
+        
+        validateField(fieldId) {
+            const value = View.getValue(fieldId);
+            const rule = this.validationRules[fieldId];
+            
+            if (!rule) return true;
+            
+            const isValid = rule.validate(value);
+            
+            if (!isValid) {
+                View.setError(fieldId, rule.message);
+                return false;
+            }
+            
+            View.clearError(fieldId);
+            return true;
+        },
+        
+        validateForm(formId, fieldIds = null) {
+            View.clearAllErrors(formId);
+            
+            const fieldsToValidate = fieldIds || Object.keys(this.validationRules);
+            let isValid = true;
+            
+            fieldsToValidate.forEach(fieldId => {
+                if (!this.validateField(fieldId)) {
+                    isValid = false;
+                }
+            });
+            
+            return isValid;
+        },
+        
+        setupRealTimeValidation() {
+            const inputs = document.querySelectorAll('input, select, textarea');
+            
+            inputs.forEach(input => {
+                input.addEventListener('blur', (e) => {
+                    if (this.validationRules[e.target.id]) {
+                        this.validateField(e.target.id);
+                    }
+                });
+                
+                input.addEventListener('input', (e) => {
+                    if (e.target.classList.contains('invalid')) {
+                        if (this.validationRules[e.target.id]) {
+                            this.validateField(e.target.id);
+                        }
+                    }
+                });
+                
+                input.addEventListener('invalid', (e) => {
+                    e.preventDefault();
+                    const fieldId = e.target.id;
+                    if (this.validationRules[fieldId]) {
+                        View.setError(fieldId, this.validationRules[fieldId].message);
+                    }
+                });
+            });
+        }
+    };
+    
+    // ============================================
+    // 9. 地图模块 - 增强版（防抖、范围验证、拖拽标记）
     // ============================================
     const MapModule = {
         map: null,
         markers: [],
+        draggableMarker: null,
+        coordinateHint: null,
+        currentCoords: null,
         
-        init: function() {
+        init() {
             this.map = L.map('map').setView(Config.DEFAULT_MAP_CENTER, Config.DEFAULT_MAP_ZOOM);
             
             L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
                 attribution: '© OpenStreetMap contributors'
             }).addTo(this.map);
             
-            this.map.on('click', (e) => {
-                this.handleMapClick(e);
-            });
-            
+            this.createCoordinateHint();
+            this.setupMapEvents();
             this.tryGeolocation();
             this.loadData();
+            
+            EventBus.on('map:center', (coords) => this.setCenter(coords));
+            EventBus.on('map:reload', () => this.loadData());
         },
         
-        tryGeolocation: function() {
+        createCoordinateHint() {
+            this.coordinateHint = L.DomUtil.create('div', 'map-coordinate-hint');
+            this.coordinateHint.textContent = '点击地图选择位置，或拖拽标记微调';
+            const mapContainer = View.get('map').parentNode;
+            mapContainer.appendChild(this.coordinateHint);
+        },
+        
+        updateCoordinateHint(lat, lng) {
+            if (!this.coordinateHint) return;
+            
+            const inBounds = Utils.isWithinCityBounds(lat, lng);
+            this.coordinateHint.textContent = `当前位置: ${lat.toFixed(6)}, ${lng.toFixed(6)}`;
+            
+            this.coordinateHint.classList.remove('valid', 'invalid');
+            if (inBounds) {
+                this.coordinateHint.classList.add('valid');
+            } else {
+                this.coordinateHint.classList.add('invalid');
+                this.coordinateHint.textContent += ' (超出城市范围)';
+            }
+        },
+        
+        setupMapEvents() {
+            const debouncedClick = Utils.debounce((e) => {
+                this.handleMapClick(e);
+            }, Config.MAP_CLICK_DEBOUNCE);
+            
+            this.map.on('click', debouncedClick);
+        },
+        
+        handleMapClick(e) {
+            const { lat, lng } = e.latlng;
+            this.currentCoords = { lat, lng };
+            
+            this.updateCoordinateHint(lat, lng);
+            
+            if (!Utils.isWithinCityBounds(lat, lng)) {
+                Toast.warning('所选位置超出城市范围，请确认');
+            }
+            
+            this.updateDraggableMarker(lat, lng);
+            this.setCoordinateInputs(lat, lng);
+            
+            EventBus.emit('map:clicked', { lat, lng });
+        },
+        
+        updateDraggableMarker(lat, lng) {
+            if (this.draggableMarker) {
+                this.draggableMarker.setLatLng([lat, lng]);
+            } else {
+                const customIcon = L.divIcon({
+                    className: 'draggable-marker',
+                    html: `<div style="font-size: 30px; text-shadow: 2px 2px 4px rgba(0,0,0,0.3); cursor: grab;">📍</div>`,
+                    iconSize: [40, 40],
+                    iconAnchor: [20, 40]
+                });
+                
+                this.draggableMarker = L.marker([lat, lng], {
+                    icon: customIcon,
+                    draggable: true,
+                    zIndexOffset: 1000
+                }).addTo(this.map);
+                
+                this.draggableMarker.on('dragstart', () => {
+                    Toast.info('拖拽标记微调位置');
+                });
+                
+                this.draggableMarker.on('dragend', (e) => {
+                    const newPos = e.target.getLatLng();
+                    this.currentCoords = { lat: newPos.lat, lng: newPos.lng };
+                    this.updateCoordinateHint(newPos.lat, newPos.lng);
+                    this.setCoordinateInputs(newPos.lat, newPos.lng);
+                    EventBus.emit('map:marker-dragged', { lat: newPos.lat, lng: newPos.lng });
+                });
+            }
+        },
+        
+        setCoordinateInputs(lat, lng) {
+            View.setValue('animalLat', lat);
+            View.setValue('animalLng', lng);
+            FormValidator.validateField('animalLat');
+            FormValidator.validateField('animalLng');
+            
+            View.setValue('feedingLat', lat);
+            View.setValue('feedingLng', lng);
+            FormValidator.validateField('feedingLat');
+            FormValidator.validateField('feedingLng');
+            
+            View.setValue('tnrLat', lat);
+            View.setValue('tnrLng', lng);
+            FormValidator.validateField('tnrLat');
+            FormValidator.validateField('tnrLng');
+        },
+        
+        setCenter(coords) {
+            if (coords && coords.lat && coords.lng) {
+                this.map.setView([coords.lat, coords.lng], 14);
+            }
+        },
+        
+        tryGeolocation() {
             if (navigator.geolocation) {
                 navigator.geolocation.getCurrentPosition(
                     (position) => {
                         const lat = position.coords.latitude;
                         const lng = position.coords.longitude;
                         this.map.setView([lat, lng], 14);
+                        this.currentCoords = { lat, lng };
+                        EventBus.emit('location:found', { lat, lng });
                     },
                     (error) => {
                         console.log('无法获取位置:', error);
@@ -1316,33 +1565,12 @@
             }
         },
         
-        handleMapClick: function(e) {
-            const { lat, lng } = e.latlng;
-            
-            document.getElementById('animalLat').value = lat;
-            document.getElementById('animalLng').value = lng;
-            FormValidator.clearError('animalLat');
-            FormValidator.clearError('animalLng');
-            
-            document.getElementById('feedingLat').value = lat;
-            document.getElementById('feedingLng').value = lng;
-            FormValidator.clearError('feedingLat');
-            FormValidator.clearError('feedingLng');
-            
-            document.getElementById('tnrLat').value = lat;
-            document.getElementById('tnrLng').value = lng;
-            FormValidator.clearError('tnrLat');
-            FormValidator.clearError('tnrLng');
-            
-            Toast.info(`已选择位置: ${lat.toFixed(6)}, ${lng.toFixed(6)}`);
-        },
-        
-        clearMarkers: function() {
+        clearMarkers() {
             this.markers.forEach(marker => this.map.removeLayer(marker));
             this.markers = [];
         },
         
-        createPopupContent: function(props) {
+        createPopupContent(props) {
             return `
                 <div class="marker-popup">
                     <h4>${props.name || '未命名'} <small>${props.unique_id}</small></h4>
@@ -1351,23 +1579,28 @@
                     <p><strong>TNR状态:</strong> <span class="status-badge status-${props.tnr_status}">${Utils.getTNRStatusText(props.tnr_status)}</span></p>
                     <p><strong>最后出现:</strong> ${Utils.formatDate(props.last_seen_at)}</p>
                     <hr>
-                    <button class="btn btn-secondary" onclick="App.openFeedingForAnimal(${props.id})">🍖 投喂打卡</button>
-                    <button class="btn btn-secondary" onclick="App.openTNRForAnimal(${props.id})">📋 更新TNR</button>
+                    <button class="btn btn-secondary" onclick="EventBus.emit('animal:feeding', ${props.id})">🍖 投喂打卡</button>
+                    <button class="btn btn-secondary" onclick="EventBus.emit('animal:tnr', ${props.id})">📋 更新TNR</button>
                 </div>
             `;
         },
         
-        loadData: async function() {
+        async loadData() {
             try {
+                View.renderSkeletonList('animalsList', 3);
+                View.showProgress(30, '加载地图数据...');
+                
                 const data = await API.getAnimalsForMap();
                 this.clearMarkers();
+                
+                View.showProgress(70, '渲染标记点...');
                 
                 data.features.forEach(feature => {
                     const coords = feature.geometry.coordinates;
                     const props = feature.properties;
                     
                     const customIcon = L.divIcon({
-                        className: 'custom-marker',
+                        className: 'animal-marker',
                         html: `<div style="font-size: 24px; text-shadow: 1px 1px 2px rgba(0,0,0,0.5);">${Utils.getAnimalTypeEmoji(props.type)}</div>`,
                         iconSize: [30, 30],
                         iconAnchor: [15, 15]
@@ -1380,37 +1613,26 @@
                     this.markers.push(marker);
                 });
                 
-                await App.updateStats();
-                await App.loadAnimalsList();
+                StateStore.setState({ animals: data.features });
+                
+                View.showProgress(100, '加载完成');
+                setTimeout(() => View.hideProgress(), 300);
+                
+                EventBus.emit('map:loaded', data);
             } catch (error) {
+                View.hideProgress();
                 Toast.error('加载地图数据失败: ' + error.message);
             }
         }
     };
     
     // ============================================
-    // 模态框模块
+    // 10. 模态框管理模块
     // ============================================
     const ModalManager = {
-        open: function(modalId) {
-            document.getElementById(modalId).classList.add('active');
-            
-            if (modalId === 'feedingModal' || modalId === 'tnrModal') {
-                App.loadAnimalSelects();
-            }
-        },
+        currentModal: null,
         
-        close: function(modalId) {
-            document.getElementById(modalId).classList.remove('active');
-        },
-        
-        closeAll: function() {
-            document.querySelectorAll('.modal').forEach(modal => {
-                modal.classList.remove('active');
-            });
-        },
-        
-        init: function() {
+        init() {
             document.querySelectorAll('.close-btn').forEach(btn => {
                 btn.addEventListener('click', (e) => {
                     const modalId = e.target.dataset.modal;
@@ -1423,563 +1645,774 @@
             window.addEventListener('click', (e) => {
                 if (e.target.classList.contains('modal')) {
                     e.target.classList.remove('active');
+                    this.currentModal = null;
                 }
             });
+            
+            EventBus.on('modal:open', (modalId) => this.open(modalId));
+            EventBus.on('modal:close', (modalId) => this.close(modalId));
+        },
+        
+        open(modalId) {
+            View.addClass(modalId, 'active');
+            this.currentModal = modalId;
+            
+            if (modalId === 'feedingModal' || modalId === 'tnrModal') {
+                this.loadAnimalSelects();
+            }
+            
+            EventBus.emit('modal:opened', modalId);
+        },
+        
+        close(modalId) {
+            View.removeClass(modalId, 'active');
+            if (this.currentModal === modalId) {
+                this.currentModal = null;
+            }
+            EventBus.emit('modal:closed', modalId);
+        },
+
+        async loadAnimalSelects() {
+            try {
+                const animals = await API.getAnimals();
+                
+                const feedingSelect = View.get('feedingAnimal');
+                const tnrSelect = View.get('tnrAnimal');
+                
+                const defaultOption = '<option value="">请选择动物</option>';
+                
+                if (feedingSelect) {
+                    feedingSelect.innerHTML = defaultOption + animals.map(animal => 
+                        `<option value="${animal.id}">${animal.name || animal.unique_id} (${Utils.getAnimalTypeEmoji(animal.animal_type)})</option>`
+                    ).join('');
+                }
+                
+                if (tnrSelect) {
+                    tnrSelect.innerHTML = defaultOption + animals.map(animal => 
+                        `<option value="${animal.id}">${animal.name || animal.unique_id} (${Utils.getAnimalTypeEmoji(animal.animal_type)})</option>`
+                    ).join('');
+                }
+            } catch (error) {
+                Toast.error('加载动物列表失败: ' + error.message);
+            }
+        },
+
+        populateFormWithAnimal(animalId, formType) {
+            const state = StateStore.getState();
+            const animals = state.animals;
+            
+            if (!animals || animals.length === 0) return;
+            
+            const animal = animals.find(a => a.properties && a.properties.id === animalId);
+            
+            if (animal && MapModule.currentCoords) {
+                if (formType === 'feeding') {
+                    View.setValue('feedingLat', MapModule.currentCoords.lat);
+                    View.setValue('feedingLng', MapModule.currentCoords.lng);
+                } else if (formType === 'tnr') {
+                    View.setValue('tnrLat', MapModule.currentCoords.lat);
+                    View.setValue('tnrLng', MapModule.currentCoords.lng);
+                }
+            }
         }
     };
-    
+
     // ============================================
-    // 标签页模块
+    // 11. 标签页管理模块
     // ============================================
     const TabManager = {
-        init: function() {
-            document.querySelectorAll('.tab').forEach(tab => {
+        currentTab: 'map',
+
+        init() {
+            const tabs = document.querySelectorAll('.tab[data-tab]');
+            
+            tabs.forEach(tab => {
                 tab.addEventListener('click', (e) => {
-                    const tabName = e.target.dataset.tab;
-                    this.switch(tabName);
+                    const tabId = e.target.dataset.tab;
+                    this.switchTab(tabId);
                 });
             });
+
+            EventBus.on('tab:switch', (tabId) => this.switchTab(tabId));
         },
-        
-        switch: function(tabName) {
-            document.querySelectorAll('.tab').forEach(tab => {
-                tab.classList.remove('active');
-                if (tab.dataset.tab === tabName) {
+
+        switchTab(tabId) {
+            const tabs = document.querySelectorAll('.tab[data-tab]');
+            const contentSections = document.querySelectorAll('.content-section');
+
+            tabs.forEach(tab => {
+                if (tab.dataset.tab === tabId) {
                     tab.classList.add('active');
+                } else {
+                    tab.classList.remove('active');
                 }
             });
-            
-            document.querySelectorAll('.content-section').forEach(section => {
-                section.classList.remove('active');
+
+            contentSections.forEach(section => {
+                if (section.id === `tab-${tabId}`) {
+                    section.classList.add('active');
+                } else {
+                    section.classList.remove('active');
+                }
             });
-            document.getElementById(`tab-${tabName}`).classList.add('active');
-            
-            if (tabName === 'tnr') {
-                App.loadTNRList();
-            } else if (tabName === 'medical') {
-                App.loadMedicalList();
+
+            this.currentTab = tabId;
+            EventBus.emit('tab:switched', tabId);
+
+            this.loadTabContent(tabId);
+        },
+
+        async loadTabContent(tabId) {
+            try {
+                switch (tabId) {
+                    case 'map':
+                        MapModule.loadData();
+                        break;
+                    case 'animals':
+                        await this.loadAnimalsList();
+                        break;
+                    case 'tnr':
+                        await this.loadTNRList();
+                        break;
+                    case 'medical':
+                        await this.loadMedicalList();
+                        break;
+                }
+            } catch (error) {
+                console.error('加载标签页内容失败:', error);
             }
+        },
+
+        async loadAnimalsList() {
+            try {
+                View.renderSkeletonList('animalsList', 3);
+                View.showProgress(30, '加载动物列表...');
+
+                const response = await API.getAnimals();
+                const animals = response.items || response;
+
+                StateStore.setState({ animals: animals.map(a => ({ properties: a })) });
+
+                const html = animals.length > 0 ? animals.map(animal => this.renderAnimalCard(animal)).join('') :
+                    '<p style="text-align: center; color: #999; padding: 2rem;">暂无动物数据</p>';
+
+                View.setInnerHTML('animalsList', html);
+                
+                View.showProgress(100, '加载完成');
+                setTimeout(() => View.hideProgress(), 300);
+
+                EventBus.emit('animals:loaded', animals);
+            } catch (error) {
+                View.hideProgress();
+                Toast.error('加载动物列表失败: ' + error.message);
+            }
+        },
+
+        renderAnimalCard(animal) {
+            const tnrStatus = animal.current_tnr_status || 'not_treated';
+            return `
+                <div class="animal-card">
+                    <div class="animal-photo">
+                        ${animal.photo_url ? `<img src="${animal.photo_url}" alt="${animal.name || '动物照片'}">` : '🐾'}
+                    </div>
+                    <div class="animal-info">
+                        <h4>${Utils.getAnimalTypeEmoji(animal.animal_type)} ${animal.name || animal.unique_id}</h4>
+                        <p><strong>类型:</strong> ${animal.animal_type === 'cat' ? '猫咪' : animal.animal_type === 'dog' ? '狗狗' : '其他'}</p>
+                        <p><strong>性别:</strong> ${animal.gender === 'male' ? '公' : animal.gender === 'female' ? '母' : '未知'}</p>
+                        <p><strong>毛色:</strong> ${animal.color || '未知'}</p>
+                        <p><strong>预估年龄:</strong> ${animal.age_estimate || '未知'}</p>
+                        <p>
+                            <span class="status-badge status-${tnrStatus}">TNR: ${Utils.getTNRStatusText(tnrStatus)}</span>
+                            ${animal.is_neutered ? '<span class="status-badge status-neutered">已绝育</span>' : ''}
+                            ${animal.is_vaccinated ? '<span class="status-badge status-released">已打疫苗</span>' : ''}
+                        </p>
+                        <div style="margin-top: 0.5rem;">
+                            <button class="btn btn-secondary" onclick="EventBus.emit('animal:feeding', ${animal.id})">🍖 投喂</button>
+                            <button class="btn btn-secondary" onclick="EventBus.emit('animal:tnr', ${animal.id})">📋 TNR</button>
+                        </div>
+                    </div>
+                </div>
+            `;
+        },
+
+        async loadTNRList() {
+            try {
+                View.renderSkeletonList('tnrList', 3);
+                View.showProgress(30, '加载TNR记录...');
+
+                const records = await API.getTNRRecords();
+                StateStore.setState({ tnrRecords: records });
+
+                const html = records.length > 0 ? records.map(record => this.renderTNRCard(record)).join('') :
+                    '<p style="text-align: center; color: #999; padding: 2rem;">暂无TNR记录</p>';
+
+                View.setInnerHTML('tnrList', html);
+                
+                View.showProgress(100, '加载完成');
+                setTimeout(() => View.hideProgress(), 300);
+
+                EventBus.emit('tnr:loaded', records);
+            } catch (error) {
+                View.hideProgress();
+                Toast.error('加载TNR记录失败: ' + error.message);
+            }
+        },
+
+        renderTNRCard(record) {
+            return `
+                <div class="animal-card">
+                    <div class="animal-photo">📋</div>
+                    <div class="animal-info">
+                        <h4>TNR记录 #${record.id}</h4>
+                        <p><strong>动物ID:</strong> ${record.animal_id}</p>
+                        <p><strong>状态:</strong> <span class="status-badge status-${record.status}">${Utils.getTNRStatusText(record.status)}</span></p>
+                        <p><strong>记录时间:</strong> ${Utils.formatDate(record.created_at)}</p>
+                        <p><strong>坐标:</strong> ${record.latitude?.toFixed(4) || 'N/A'}, ${record.longitude?.toFixed(4) || 'N/A'}</p>
+                        ${record.notes ? `<p><strong>备注:</strong> ${record.notes}</p>` : ''}
+                    </div>
+                </div>
+            `;
+        },
+
+        async loadMedicalList() {
+            try {
+                View.renderSkeletonList('medicalList', 3);
+                View.showProgress(30, '加载医疗记录...');
+
+                const records = await API.getMedicalRecords();
+                StateStore.setState({ medicalRecords: records });
+
+                const html = records.length > 0 ? records.map(record => this.renderMedicalCard(record)).join('') :
+                    '<p style="text-align: center; color: #999; padding: 2rem;">暂无医疗记录</p>';
+
+                View.setInnerHTML('medicalList', html);
+                
+                View.showProgress(100, '加载完成');
+                setTimeout(() => View.hideProgress(), 300);
+
+                EventBus.emit('medical:loaded', records);
+            } catch (error) {
+                View.hideProgress();
+                Toast.error('加载医疗记录失败: ' + error.message);
+            }
+        },
+
+        renderMedicalCard(record) {
+            return `
+                <div class="animal-card">
+                    <div class="animal-photo">🏥</div>
+                    <div class="animal-info">
+                        <h4>医疗记录 #${record.id}</h4>
+                        <p><strong>动物ID:</strong> ${record.animal_id}</p>
+                        <p><strong>检查类型:</strong> ${record.check_type || '常规检查'}</p>
+                        <p><strong>记录时间:</strong> ${Utils.formatDate(record.created_at)}</p>
+                        <p><strong>兽医:</strong> ${record.veterinarian || '未知'}</p>
+                        ${record.diagnosis ? `<p><strong>诊断:</strong> ${record.diagnosis}</p>` : ''}
+                        ${record.treatment ? `<p><strong>治疗:</strong> ${record.treatment}</p>` : ''}
+                        ${record.notes ? `<p><strong>备注:</strong> ${record.notes}</p>` : ''}
+                    </div>
+                </div>
+            `;
         }
     };
-    
+
     // ============================================
-    // 表单处理模块
+    // 12. 表单处理模块 - 增强版（含TNR状态diff逻辑）
     // ============================================
     const FormHandler = {
-        init: function() {
-            document.getElementById('loginForm').addEventListener('submit', async (e) => {
-                e.preventDefault();
-                await this.handleLogin(e.target);
-            });
-            
-            document.getElementById('registerForm').addEventListener('submit', async (e) => {
-                e.preventDefault();
-                await this.handleRegister(e.target);
-            });
-            
-            document.getElementById('addAnimalForm').addEventListener('submit', async (e) => {
-                e.preventDefault();
-                await this.handleAddAnimal(e.target);
-            });
-            
-            document.getElementById('feedingForm').addEventListener('submit', async (e) => {
-                e.preventDefault();
-                await this.handleFeeding(e.target);
-            });
-            
-            document.getElementById('tnrForm').addEventListener('submit', async (e) => {
-                e.preventDefault();
-                await this.handleTNR(e.target);
-            });
-            
-            this.setupRealTimeValidation();
-        },
-        
-        setupRealTimeValidation: function() {
-            const inputs = document.querySelectorAll('input, select, textarea');
-            inputs.forEach(input => {
-                input.addEventListener('blur', (e) => {
-                    this.validateField(e.target.id);
-                });
-                
-                input.addEventListener('input', (e) => {
-                    if (e.target.classList.contains('invalid')) {
-                        this.validateField(e.target.id);
-                    }
-                });
-            });
-        },
-        
-        validateField: function(fieldId) {
-            const input = document.getElementById(fieldId);
-            if (!input) return;
-            
-            let isValid = true;
-            let errorMessage = '';
-            
-            switch (fieldId) {
-                case 'loginUsername':
-                    isValid = input.value.trim().length > 0;
-                    errorMessage = '请输入用户名';
-                    break;
-                case 'loginPassword':
-                    isValid = input.value.length > 0;
-                    errorMessage = '请输入密码';
-                    break;
-                case 'regUsername':
-                    isValid = input.value.trim().length >= 2;
-                    errorMessage = '用户名至少需要2个字符';
-                    break;
-                case 'regEmail':
-                    isValid = Utils.isEmail(input.value.trim());
-                    errorMessage = '请输入有效的邮箱地址';
-                    break;
-                case 'regPhone':
-                    if (input.value.trim()) {
-                        isValid = Utils.isPhone(input.value.trim());
-                        errorMessage = '请输入有效的手机号';
-                    } else {
-                        isValid = true;
-                    }
-                    break;
-                case 'regPassword':
-                    isValid = input.value.length >= 6;
-                    errorMessage = '密码至少需要6个字符';
-                    break;
-                case 'regConfirmPassword':
-                    const password = document.getElementById('regPassword').value;
-                    isValid = input.value === password;
-                    errorMessage = '两次输入的密码不一致';
-                    break;
-                case 'animalLat':
-                case 'feedingLat':
-                case 'tnrLat':
-                    isValid = Utils.isLatitude(input.value);
-                    errorMessage = '请输入有效的纬度值 (-90 到 90)';
-                    break;
-                case 'animalLng':
-                case 'feedingLng':
-                case 'tnrLng':
-                    isValid = Utils.isLongitude(input.value);
-                    errorMessage = '请输入有效的经度值 (-180 到 180)';
-                    break;
-                case 'feedingAnimal':
-                case 'tnrAnimal':
-                    isValid = input.value !== '';
-                    errorMessage = '请选择动物';
-                    break;
-            }
-            
-            if (!isValid && input.value) {
-                FormValidator.setError(fieldId, errorMessage);
-            } else {
-                FormValidator.clearError(fieldId);
-            }
-        },
-        
-        setButtonLoading: function(buttonId, loading) {
-            const button = document.getElementById(buttonId);
-            if (button) {
-                button.disabled = loading;
-            }
-        },
-        
-        handleLogin: async function(form) {
-            if (!FormValidator.validateLogin(form)) {
-                return;
-            }
-            
-            const submitBtnId = 'loginSubmitBtn';
-            this.setButtonLoading(submitBtnId, true);
-            Loading.show();
-            
-            try {
-                const username = document.getElementById('loginUsername').value.trim();
-                const password = document.getElementById('loginPassword').value;
-                
-                await API.login(username, password);
-                
-                Toast.success('登录成功！');
-                ModalManager.close('loginModal');
-                form.reset();
-                App.updateUI();
-            } catch (error) {
-                Toast.error('登录失败: ' + error.message);
-            } finally {
-                this.setButtonLoading(submitBtnId, false);
-                Loading.hide();
-            }
-        },
-        
-        handleRegister: async function(form) {
-            if (!FormValidator.validateRegister(form)) {
-                return;
-            }
-            
-            const submitBtnId = 'registerSubmitBtn';
-            this.setButtonLoading(submitBtnId, true);
-            Loading.show();
-            
-            try {
-                const userData = {
-                    username: document.getElementById('regUsername').value.trim(),
-                    email: document.getElementById('regEmail').value.trim(),
-                    phone: document.getElementById('regPhone').value.trim() || null,
-                    password: document.getElementById('regPassword').value
-                };
-                
-                await API.register(userData);
-                
-                Toast.success('注册成功！请登录');
-                ModalManager.close('registerModal');
-                form.reset();
-            } catch (error) {
-                Toast.error('注册失败: ' + error.message);
-            } finally {
-                this.setButtonLoading(submitBtnId, false);
-                Loading.hide();
-            }
-        },
-        
-        handleAddAnimal: async function(form) {
-            if (!API.isAuthenticated()) {
-                Toast.warning('请先登录');
-                ModalManager.open('loginModal');
-                return;
-            }
-            
-            if (!FormValidator.validateAddAnimal(form)) {
-                return;
-            }
-            
-            const submitBtnId = 'animalSubmitBtn';
-            this.setButtonLoading(submitBtnId, true);
-            Loading.show();
-            
-            try {
-                const formData = new FormData();
-                
-                const name = document.getElementById('animalName').value.trim();
-                if (name) formData.append('name', name);
-                
-                formData.append('animal_type', document.getElementById('animalType').value);
-                formData.append('gender', document.getElementById('animalGender').value);
-                
-                const age = document.getElementById('animalAge').value.trim();
-                if (age) formData.append('age_estimate', age);
-                
-                const color = document.getElementById('animalColor').value.trim();
-                if (color) formData.append('color', color);
-                
-                const description = document.getElementById('animalDescription').value.trim();
-                if (description) formData.append('description', description);
-                
-                formData.append('latitude', document.getElementById('animalLat').value);
-                formData.append('longitude', document.getElementById('animalLng').value);
-                formData.append('is_neutered', document.getElementById('animalNeutered').value);
-                formData.append('is_vaccinated', document.getElementById('animalVaccinated').value);
-                
-                const photo = document.getElementById('animalPhoto').files[0];
-                if (photo) {
-                    formData.append('photo', photo);
-                }
-                
-                await API.createAnimal(formData);
-                
-                Toast.success('动物档案创建成功！');
-                ModalManager.close('addAnimalModal');
-                form.reset();
-                
-                await MapModule.loadData();
-            } catch (error) {
-                Toast.error('创建失败: ' + error.message);
-            } finally {
-                this.setButtonLoading(submitBtnId, false);
-                Loading.hide();
-            }
-        },
-        
-        handleFeeding: async function(form) {
-            if (!API.isAuthenticated()) {
-                Toast.warning('请先登录');
-                ModalManager.open('loginModal');
-                return;
-            }
-            
-            if (!FormValidator.validateFeeding(form)) {
-                return;
-            }
-            
-            const submitBtnId = 'feedingSubmitBtn';
-            this.setButtonLoading(submitBtnId, true);
-            Loading.show();
-            
-            try {
-                const data = {
-                    animal_id: parseInt(document.getElementById('feedingAnimal').value),
-                    food_type: document.getElementById('feedingType').value.trim() || null,
-                    amount: document.getElementById('feedingAmount').value.trim() || null,
-                    notes: document.getElementById('feedingNotes').value.trim() || null,
-                    location: {
-                        latitude: parseFloat(document.getElementById('feedingLat').value),
-                        longitude: parseFloat(document.getElementById('feedingLng').value)
-                    }
-                };
-                
-                await API.createFeedingRecord(data);
-                
-                Toast.success('投喂打卡成功！');
-                ModalManager.close('feedingModal');
-                form.reset();
-                
-                await MapModule.loadData();
-            } catch (error) {
-                Toast.error('打卡失败: ' + error.message);
-            } finally {
-                this.setButtonLoading(submitBtnId, false);
-                Loading.hide();
-            }
-        },
-        
-        handleTNR: async function(form) {
-            if (!API.isAuthenticated()) {
-                Toast.warning('请先登录');
-                ModalManager.open('loginModal');
-                return;
-            }
-            
-            if (!FormValidator.validateTNR(form)) {
-                return;
-            }
-            
-            const submitBtnId = 'tnrSubmitBtn';
-            this.setButtonLoading(submitBtnId, true);
-            Loading.show();
-            
-            try {
-                const formData = new FormData();
-                
-                formData.append('animal_id', document.getElementById('tnrAnimal').value);
-                formData.append('status', document.getElementById('tnrStatus').value);
-                formData.append('latitude', document.getElementById('tnrLat').value);
-                formData.append('longitude', document.getElementById('tnrLng').value);
-                
-                const notes = document.getElementById('tnrNotes').value.trim();
-                if (notes) formData.append('notes', notes);
-                
-                await API.createTNRRecord(formData);
-                
-                Toast.success('TNR状态更新成功！');
-                ModalManager.close('tnrModal');
-                form.reset();
-                
-                await MapModule.loadData();
-            } catch (error) {
-                Toast.error('更新失败: ' + error.message);
-            } finally {
-                this.setButtonLoading(submitBtnId, false);
-                Loading.hide();
-            }
-        }
-    };
-    
-    // ============================================
-    // 主应用模块
-    // ============================================
-    const App = {
-        init: function() {
-            Toast.init();
-            Loading.init();
-            ModalManager.init();
-            TabManager.init();
-            FormHandler.init();
+        tnrStatusCache: new Map(),
+
+        init() {
+            this.setupFormListeners();
             this.setupEventListeners();
-            this.updateUI();
-            MapModule.init();
+            FormValidator.setupRealTimeValidation();
         },
-        
-        setupEventListeners: function() {
-            document.getElementById('loginBtn').addEventListener('click', () => {
-                ModalManager.open('loginModal');
+
+        setupFormListeners() {
+            const loginForm = View.get('loginForm');
+            if (loginForm) {
+                loginForm.addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    this.handleLogin();
+                });
+            }
+
+            const registerForm = View.get('registerForm');
+            if (registerForm) {
+                registerForm.addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    this.handleRegister();
+                });
+            }
+
+            const addAnimalForm = View.get('addAnimalForm');
+            if (addAnimalForm) {
+                addAnimalForm.addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    this.handleAddAnimal();
+                });
+            }
+
+            const feedingForm = View.get('feedingForm');
+            if (feedingForm) {
+                feedingForm.addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    this.handleFeeding();
+                });
+            }
+
+            const tnrForm = View.get('tnrForm');
+            if (tnrForm) {
+                tnrForm.addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    this.handleTNRUpdate();
+                });
+            }
+
+            View.get('loginBtn')?.addEventListener('click', () => {
+                EventBus.emit('modal:open', 'loginModal');
             });
-            
-            document.getElementById('registerBtn').addEventListener('click', () => {
-                ModalManager.open('registerModal');
+
+            View.get('registerBtn')?.addEventListener('click', () => {
+                EventBus.emit('modal:open', 'registerModal');
             });
-            
-            document.getElementById('addAnimalBtn').addEventListener('click', () => {
+
+            View.get('addAnimalBtn')?.addEventListener('click', () => {
                 if (!API.isAuthenticated()) {
                     Toast.warning('请先登录');
-                    ModalManager.open('loginModal');
+                    EventBus.emit('modal:open', 'loginModal');
                     return;
                 }
-                ModalManager.open('addAnimalModal');
+                EventBus.emit('modal:open', 'addAnimalModal');
             });
-            
-            document.getElementById('applyFilterBtn').addEventListener('click', () => {
+
+            View.get('applyFilterBtn')?.addEventListener('click', () => {
                 this.applyFilters();
             });
         },
-        
-        updateUI: function() {
-            const isAuthenticated = API.isAuthenticated();
-            const userActions = document.getElementById('userActions');
+
+        setupEventListeners() {
+            EventBus.on('animal:feeding', (animalId) => {
+                if (!API.isAuthenticated()) {
+                    Toast.warning('请先登录');
+                    EventBus.emit('modal:open', 'loginModal');
+                    return;
+                }
+                StateStore.setState({ selectedAnimalId: animalId });
+                View.setValue('feedingAnimal', animalId);
+                EventBus.emit('modal:open', 'feedingModal');
+            });
+
+            EventBus.on('animal:tnr', (animalId) => {
+                if (!API.isAuthenticated()) {
+                    Toast.warning('请先登录');
+                    EventBus.emit('modal:open', 'loginModal');
+                    return;
+                }
+                StateStore.setState({ selectedAnimalId: animalId });
+                View.setValue('tnrAnimal', animalId);
+                this.loadCurrentTNRStatus(animalId);
+                EventBus.emit('modal:open', 'tnrModal');
+            });
+
+            EventBus.on('auth:unauthorized', () => {
+                View.updateUserActions(false);
+            });
+        },
+
+        async loadCurrentTNRStatus(animalId) {
+            try {
+                const currentStatus = this.tnrStatusCache.get(animalId);
+                if (currentStatus) {
+                    StateStore.setState({ currentTNRStatus: currentStatus });
+                    return;
+                }
+
+                const records = await API.getTNRRecords({ animal_id: animalId });
+                if (records && records.length > 0) {
+                    const latestRecord = records[0];
+                    this.tnrStatusCache.set(animalId, latestRecord.status);
+                    StateStore.setState({ currentTNRStatus: latestRecord.status });
+                }
+            } catch (error) {
+                console.error('加载当前TNR状态失败:', error);
+            }
+        },
+
+        hasTNRStatusChanged(animalId, newStatus) {
+            const currentStatus = StateStore.getState().currentTNRStatus;
+            const cachedStatus = this.tnrStatusCache.get(animalId);
             
-            if (isAuthenticated) {
-                document.getElementById('loginBtn').style.display = 'none';
-                document.getElementById('registerBtn').style.display = 'none';
-                document.getElementById('addAnimalBtn').style.display = 'inline-block';
-            } else {
-                document.getElementById('loginBtn').style.display = 'inline-block';
-                document.getElementById('registerBtn').style.display = 'inline-block';
-            }
-        },
-        
-        updateStats: async function() {
-            try {
-                const [animalsData, tnrData] = await Promise.all([
-                    API.getAnimals(),
-                    API.getTNRStats()
-                ]);
-                
-                document.getElementById('totalAnimals').textContent = animalsData.total;
-                document.getElementById('neuteredAnimals').textContent = tnrData.total_neutered_animals;
-                document.getElementById('feedingCount').textContent = tnrData.total_tnr_records || '...';
-            } catch (error) {
-                console.error('获取统计数据失败:', error);
-            }
-        },
-        
-        loadAnimalsList: async function() {
-            try {
-                const data = await API.getAnimals();
-                const container = document.getElementById('animalsList');
-                
-                if (data.items.length === 0) {
-                    container.innerHTML = '<p style="color: #999; text-align: center; padding: 2rem;">暂无动物档案</p>';
-                    return;
-                }
-                
-                container.innerHTML = data.items.map(animal => `
-                    <div class="animal-card">
-                        <div class="animal-photo">
-                            ${animal.photo_url ? `<img src="${Config.API_BASE}${animal.photo_url}" alt="动物照片">` : '🐾'}
-                        </div>
-                        <div class="animal-info">
-                            <h4>${animal.name || '未命名'} <small>${animal.unique_id}</small></h4>
-                            <p><strong>类型:</strong> ${animal.animal_type === 'cat' ? '猫咪' : animal.animal_type === 'dog' ? '狗狗' : '其他'} | 
-                               <strong>性别:</strong> ${animal.gender === 'male' ? '公' : animal.gender === 'female' ? '母' : '未知'}</p>
-                            <p><strong>毛色:</strong> ${animal.color || '未知'} | <strong>年龄:</strong> ${animal.age_estimate || '未知'}</p>
-                            <p>
-                                <span class="status-badge status-${animal.tnr_status}">TNR: ${Utils.getTNRStatusText(animal.tnr_status)}</span>
-                                ${animal.is_neutered ? '<span class="status-badge status-neutered">已绝育</span>' : ''}
-                                ${animal.is_vaccinated ? '<span class="status-badge status-released">已打疫苗</span>' : ''}
-                            </p>
-                            <p><small>最后出现: ${Utils.formatDate(animal.last_seen_at)}</small></p>
-                            <button class="btn btn-secondary" onclick="App.openFeedingForAnimal(${animal.id})">🍖 投喂</button>
-                            <button class="btn btn-secondary" onclick="App.openTNRForAnimal(${animal.id})">📋 TNR</button>
-                        </div>
-                    </div>
-                `).join('');
-            } catch (error) {
-                console.error('加载动物列表失败:', error);
-            }
-        },
-        
-        loadAnimalSelects: async function() {
-            try {
-                const data = await API.getAnimals();
-                const feedingSelect = document.getElementById('feedingAnimal');
-                const tnrSelect = document.getElementById('tnrAnimal');
-                
-                const options = data.items.map(animal => 
-                    `<option value="${animal.id}">${animal.name || '未命名'} (${animal.unique_id})</option>`
-                ).join('');
-                
-                feedingSelect.innerHTML = '<option value="">请选择动物</option>' + options;
-                tnrSelect.innerHTML = '<option value="">请选择动物</option>' + options;
-            } catch (error) {
-                console.error('加载动物选项失败:', error);
-            }
-        },
-        
-        openFeedingForAnimal: function(animalId) {
-            document.getElementById('feedingAnimal').value = animalId;
-            ModalManager.open('feedingModal');
-        },
-        
-        openTNRForAnimal: function(animalId) {
-            document.getElementById('tnrAnimal').value = animalId;
-            ModalManager.open('tnrModal');
-        },
-        
-        loadTNRList: async function() {
-            try {
-                const data = await API.getTNRRecords();
-                const container = document.getElementById('tnrList');
-                
-                if (data.length === 0) {
-                    container.innerHTML = '<p style="color: #999; text-align: center; padding: 2rem;">暂无TNR记录</p>';
-                    return;
-                }
-                
-                container.innerHTML = data.map(record => `
-                    <div class="animal-card">
-                        <div class="animal-photo">📋</div>
-                        <div class="animal-info">
-                            <h4>TNR记录 #${record.id}</h4>
-                            <p><strong>动物ID:</strong> ${record.animal_id}</p>
-                            <p><strong>状态:</strong> <span class="status-badge status-${record.status}">${Utils.getTNRStatusText(record.status)}</span></p>
-                            <p><strong>创建时间:</strong> ${Utils.formatDate(record.created_at)}</p>
-                            ${record.notes ? `<p><strong>备注:</strong> ${record.notes}</p>` : ''}
-                        </div>
-                    </div>
-                `).join('');
-            } catch (error) {
-                console.error('加载TNR列表失败:', error);
-            }
-        },
-        
-        loadMedicalList: async function() {
-            try {
-                const data = await API.getMedicalRecords();
-                const container = document.getElementById('medicalList');
-                
-                if (data.length === 0) {
-                    container.innerHTML = '<p style="color: #999; text-align: center; padding: 2rem;">暂无医疗记录</p>';
-                    return;
-                }
-                
-                container.innerHTML = data.map(record => `
-                    <div class="animal-card">
-                        <div class="animal-photo">🏥</div>
-                        <div class="animal-info">
-                            <h4>${record.title}</h4>
-                            <p><strong>动物ID:</strong> ${record.animal_id}</p>
-                            <p><strong>状态:</strong> ${record.is_treated ? '<span class="status-badge status-neutered">已治疗</span>' : '<span class="status-badge status-not_treated">待治疗</span>'}</p>
-                            ${record.condition ? `<p><strong>症状:</strong> ${record.condition}</p>` : ''}
-                            ${record.description ? `<p><strong>描述:</strong> ${record.description}</p>` : ''}
-                            ${record.veterinary_name ? `<p><strong>医院:</strong> ${record.veterinary_name}</p>` : ''}
-                            <p><small>记录时间: ${Utils.formatDate(record.created_at)}</small></p>
-                        </div>
-                    </div>
-                `).join('');
-            } catch (error) {
-                console.error('加载医疗列表失败:', error);
-            }
-        },
-        
-        applyFilters: function() {
-            const type = document.getElementById('filterType').value;
-            const tnr = document.getElementById('filterTNR').value;
-            const keyword = document.getElementById('searchKeyword').value;
+            const oldStatus = currentStatus || cachedStatus;
             
-            Toast.info('筛选已应用');
+            if (!oldStatus) {
+                return true;
+            }
+            
+            return oldStatus !== newStatus;
+        },
+
+        async handleLogin() {
+            const formId = 'loginForm';
+            const fields = ['loginUsername', 'loginPassword'];
+            
+            if (!FormValidator.validateForm(formId, fields)) {
+                Toast.warning('请检查表单输入');
+                return;
+            }
+
+            try {
+                View.showProgress(50, '登录中...');
+                View.setDisabled('loginSubmitBtn', true);
+
+                const username = View.getValue('loginUsername');
+                const password = View.getValue('loginPassword');
+
+                const result = await API.login(username, password);
+                
+                View.showProgress(100, '登录成功');
+                setTimeout(() => {
+                    View.hideProgress();
+                    EventBus.emit('modal:close', 'loginModal');
+                    View.updateUserActions(true);
+                    Toast.success('登录成功！');
+                    EventBus.emit('auth:loggedIn', result);
+                }, 500);
+            } catch (error) {
+                View.hideProgress();
+                View.setDisabled('loginSubmitBtn', false);
+                Toast.error('登录失败: ' + error.message);
+            }
+        },
+
+        async handleRegister() {
+            const formId = 'registerForm';
+            const fields = ['regUsername', 'regEmail', 'regPhone', 'regPassword', 'regConfirmPassword'];
+            
+            if (!FormValidator.validateForm(formId, fields)) {
+                Toast.warning('请检查表单输入');
+                return;
+            }
+
+            try {
+                View.showProgress(50, '注册中...');
+                View.setDisabled('registerSubmitBtn', true);
+
+                const userData = {
+                    username: View.getValue('regUsername'),
+                    email: View.getValue('regEmail'),
+                    phone: View.getValue('regPhone') || null,
+                    password: View.getValue('regPassword')
+                };
+
+                await API.register(userData);
+                
+                View.showProgress(100, '注册成功');
+                setTimeout(() => {
+                    View.hideProgress();
+                    EventBus.emit('modal:close', 'registerModal');
+                    Toast.success('注册成功！请登录');
+                    EventBus.emit('modal:open', 'loginModal');
+                }, 500);
+            } catch (error) {
+                View.hideProgress();
+                View.setDisabled('registerSubmitBtn', false);
+                Toast.error('注册失败: ' + error.message);
+            }
+        },
+
+        async handleAddAnimal() {
+            const formId = 'addAnimalForm';
+            const fields = ['animalType', 'animalLat', 'animalLng'];
+            
+            const animalType = View.getValue('animalType');
+            const animalLat = View.getValue('animalLat');
+            const animalLng = View.getValue('animalLng');
+
+            if (!animalType || animalType === '') {
+                View.setError('animalType', '请选择动物类型');
+                Toast.warning('请检查表单输入');
+                return;
+            }
+
+            if (!Utils.isLatitude(animalLat)) {
+                View.setError('animalLat', '请输入有效的纬度值 (-90 到 90)');
+                Toast.warning('请检查表单输入');
+                return;
+            }
+
+            if (!Utils.isLongitude(animalLng)) {
+                View.setError('animalLng', '请输入有效的经度值 (-180 到 180)');
+                Toast.warning('请检查表单输入');
+                return;
+            }
+
+            if (!Utils.isWithinCityBounds(animalLat, animalLng)) {
+                Toast.warning('所选位置超出城市范围，请确认');
+            }
+
+            const photoFile = View.get('animalPhoto')?.files[0];
+            if (photoFile && !Utils.isValidImage(photoFile)) {
+                const errorMsg = Utils.getImageFileError(photoFile);
+                View.setError('animalPhoto', errorMsg);
+                Toast.warning('请检查图片文件');
+                return;
+            }
+
+            try {
+                View.showProgress(30, '准备提交...');
+                View.setDisabled('animalSubmitBtn', true);
+
+                const formData = new FormData();
+                
+                formData.append('name', View.getValue('animalName') || '');
+                formData.append('animal_type', View.getValue('animalType'));
+                formData.append('gender', View.getValue('animalGender'));
+                formData.append('age_estimate', View.getValue('animalAge') || '');
+                formData.append('color', View.getValue('animalColor') || '');
+                formData.append('description', View.getValue('animalDescription') || '');
+                formData.append('latitude', parseFloat(View.getValue('animalLat')));
+                formData.append('longitude', parseFloat(View.getValue('animalLng')));
+                formData.append('is_neutered', View.getValue('animalNeutered'));
+                formData.append('is_vaccinated', View.getValue('animalVaccinated'));
+
+                if (photoFile) {
+                    formData.append('photo', photoFile);
+                }
+
+                View.showProgress(60, '上传数据中...');
+
+                const result = await API.createAnimal(formData);
+                
+                View.showProgress(100, '创建成功');
+                setTimeout(() => {
+                    View.hideProgress();
+                    EventBus.emit('modal:close', 'addAnimalModal');
+                    Toast.success('动物档案创建成功！');
+                    EventBus.emit('map:reload');
+                    TabManager.loadAnimalsList();
+                }, 500);
+            } catch (error) {
+                View.hideProgress();
+                View.setDisabled('animalSubmitBtn', false);
+                Toast.error('创建档案失败: ' + error.message);
+            }
+        },
+
+        async handleFeeding() {
+            const formId = 'feedingForm';
+            const fields = ['feedingAnimal', 'feedingLat', 'feedingLng'];
+            
+            if (!FormValidator.validateForm(formId, fields)) {
+                Toast.warning('请检查表单输入');
+                return;
+            }
+
+            const lat = View.getValue('feedingLat');
+            const lng = View.getValue('feedingLng');
+
+            if (!Utils.isWithinCityBounds(lat, lng)) {
+                Toast.warning('所选位置超出城市范围，请确认');
+            }
+
+            try {
+                View.showProgress(50, '提交中...');
+                View.setDisabled('feedingSubmitBtn', true);
+
+                const data = {
+                    animal_id: parseInt(View.getValue('feedingAnimal')),
+                    location: {
+                        latitude: parseFloat(lat),
+                        longitude: parseFloat(lng)
+                    },
+                    food_type: View.getValue('feedingType') || null,
+                    amount: View.getValue('feedingAmount') || null,
+                    notes: View.getValue('feedingNotes') || null
+                };
+
+                await API.createFeedingRecord(data);
+                
+                View.showProgress(100, '打卡成功');
+                setTimeout(() => {
+                    View.hideProgress();
+                    EventBus.emit('modal:close', 'feedingModal');
+                    Toast.success('投喂打卡成功！');
+                    this.updateFeedingStats();
+                }, 500);
+            } catch (error) {
+                View.hideProgress();
+                View.setDisabled('feedingSubmitBtn', false);
+                Toast.error('投喂打卡失败: ' + error.message);
+            }
+        },
+
+        async handleTNRUpdate() {
+            const formId = 'tnrForm';
+            const fields = ['tnrAnimal', 'tnrStatus', 'tnrLat', 'tnrLng'];
+            
+            if (!FormValidator.validateForm(formId, fields)) {
+                Toast.warning('请检查表单输入');
+                return;
+            }
+
+            const animalId = parseInt(View.getValue('tnrAnimal'));
+            const newStatus = View.getValue('tnrStatus');
+            const lat = View.getValue('tnrLat');
+            const lng = View.getValue('tnrLng');
+
+            if (!Utils.isWithinCityBounds(lat, lng)) {
+                Toast.warning('所选位置超出城市范围，请确认');
+            }
+
+            if (!this.hasTNRStatusChanged(animalId, newStatus)) {
+                Toast.info('TNR状态未发生变化，无需更新');
+                EventBus.emit('modal:close', 'tnrModal');
+                return;
+            }
+
+            try {
+                View.showProgress(50, '更新中...');
+                View.setDisabled('tnrSubmitBtn', true);
+
+                const formData = new FormData();
+                formData.append('animal_id', animalId);
+                formData.append('status', newStatus);
+                formData.append('latitude', parseFloat(lat));
+                formData.append('longitude', parseFloat(lng));
+                
+                const notes = View.getValue('tnrNotes');
+                if (notes) {
+                    formData.append('notes', notes);
+                }
+
+                await API.createTNRRecord(formData);
+
+                this.tnrStatusCache.set(animalId, newStatus);
+                StateStore.setState({ currentTNRStatus: newStatus });
+                
+                View.showProgress(100, '更新成功');
+                setTimeout(() => {
+                    View.hideProgress();
+                    EventBus.emit('modal:close', 'tnrModal');
+                    Toast.success('TNR状态更新成功！');
+                    EventBus.emit('map:reload');
+                    TabManager.loadTNRList();
+                }, 500);
+            } catch (error) {
+                View.hideProgress();
+                View.setDisabled('tnrSubmitBtn', false);
+                Toast.error('TNR状态更新失败: ' + error.message);
+            }
+        },
+
+        async updateFeedingStats() {
+            try {
+                const currentCount = View.getValue('feedingCount') || 0;
+                View.setValue('feedingCount', parseInt(currentCount) + 1);
+            } catch (error) {
+                console.error('更新投喂统计失败:', error);
+            }
+        },
+
+        applyFilters() {
+            const filters = {
+                type: View.getValue('filterType') || undefined,
+                tnr_status: View.getValue('filterTNR') || undefined,
+                keyword: View.getValue('searchKeyword') || undefined
+            };
+
+            Object.keys(filters).forEach(key => {
+                if (filters[key] === undefined || filters[key] === '') {
+                    delete filters[key];
+                }
+            });
+
+            EventBus.emit('filters:applied', filters);
             MapModule.loadData();
+            TabManager.loadAnimalsList();
         }
     };
-    
-    document.addEventListener('DOMContentLoaded', function() {
+
+    // ============================================
+    // 13. App主模块 - 应用初始化
+    // ============================================
+    const App = {
+        init() {
+            View.init();
+            Toast.init();
+
+            this.checkAuth();
+
+            MapModule.init();
+            ModalManager.init();
+            TabManager.init();
+            FormHandler.init();
+
+            this.setupEventSubscriptions();
+
+            View.updateUserActions(API.isAuthenticated());
+
+            this.loadInitialData();
+
+            console.log('🐾 流浪动物协同救助系统已启动');
+        },
+
+        checkAuth() {
+            if (API.isAuthenticated()) {
+                StateStore.setState({ isAuthenticated: true });
+                View.updateUserActions(true);
+            }
+        },
+
+        setupEventSubscriptions() {
+            StateStore.subscribe((state) => {
+                this.onStateChange(state);
+            });
+
+            EventBus.on('map:clicked', (coords) => {
+                StateStore.setState({ currentLocation: coords });
+            });
+
+            EventBus.on('map:marker-dragged', (coords) => {
+                StateStore.setState({ currentLocation: coords });
+            });
+
+            EventBus.on('auth:loggedIn', () => {
+                this.loadInitialData();
+            });
+        },
+
+        onStateChange(state) {
+            if (state.animals) {
+                View.setValue('totalAnimals', state.animals.length);
+                
+                const neuteredCount = state.animals.filter(a => 
+                    a.properties?.is_neutered === true || 
+                    a.properties?.current_tnr_status === 'neutered'
+                ).length;
+                View.setValue('neuteredAnimals', neuteredCount);
+            }
+        },
+
+        async loadInitialData() {
+            try {
+                View.showProgress(20, '初始化数据...');
+
+                await MapModule.loadData();
+                await TabManager.loadAnimalsList();
+                await TabManager.loadTNRList();
+                await TabManager.loadMedicalList();
+
+                View.showProgress(100, '加载完成');
+                setTimeout(() => View.hideProgress(), 300);
+            } catch (error) {
+                View.hideProgress();
+                console.error('加载初始数据失败:', error);
+            }
+        }
+    };
+
+    document.addEventListener('DOMContentLoaded', () => {
         App.init();
     });
     </script>
